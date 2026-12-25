@@ -1,11 +1,12 @@
 # CasThor RTSP 🦫⚡
 
-**CasThor RTSP 1.0.2 (Security Edition)** is a professional, immersive, edge-to-edge Android RTSP streaming application optimized for modern devices (like the Moto G85). It transforms your Android device into a high-performance RTSP security camera.
+**CasThor RTSP 1.0.3 (Security Edition)** is a professional, immersive, edge-to-edge Android RTSP streaming application optimized for modern devices (like the Moto G85). It transforms your Android device into a high-performance RTSP security camera.
 
 ## 🚀 Features
 
 *   **Security Profile Streaming:** Optimized for surveillance with a GOP (I-Frame interval) of 1 second for fast recovery during packet loss.
 *   **On-Screen Display:** Professional HUD showing the live RTSP URL with real-time IP updates, ready to copy into VLC, OBS Studio or an NVR.
+*   **Background Streaming:** Keeps the RTSP stream running while the app is hidden or the screen is off; the foreground notification includes a Stop stream action.
 *   **Hardware FPS Enforcement:** Guarantees precise frame rates by explicitly restarting the camera sensor during stream initialization.
 *   **True Edge-to-Edge UI:** Immersive landscape mode utilizing `FLAG_LAYOUT_NO_LIMITS` for a seamless experience without black bars.
 *   **Stealth Mode / Dimmer:** One-tap screen brightness reduction (5%) to save battery and reduce visibility during continuous recording.
@@ -38,12 +39,14 @@ Once the app is running and broadcasting, you can connect to the stream using an
 
 *   **RTSP URL:** `rtsp://[user]:[pass]@[ip]:[port]/stream`
 
+Streams are encoded as landscape video (for example 1920x1080) or portrait video (for example 1080x1920) depending on the device orientation when streaming starts. The orientation is locked while the stream is running.
+
 The server publishes a single video track and a single audio track, and it does not discriminate on the request path, so `/live` is accepted as well and resolves to the same stream.
 
 *Example:* `rtsp://admin:1234@192.168.1.100:8554/stream`
 
 ## 🛡️ Security Audit
-This project has been audited to prevent plain-text credential extraction via ADB backups (`android:allowBackup="false"`). RTSP credentials are held in memory only and are never persisted to disk; if a user name is set without a password, the app refuses to start the stream instead of publishing it unauthenticated.
+This project has been audited to prevent plain-text credential extraction via ADB backups (`android:allowBackup="false"`). RTSP credentials are held in memory only and are never persisted to disk; if only one of the user name and password fields is filled, the app refuses to start the stream instead of publishing it unauthenticated.
 
 ## 💖 Support the development
 [ko-fi.com/washaka81](https://ko-fi.com/washaka81)

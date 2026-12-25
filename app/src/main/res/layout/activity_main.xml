@@ -34,7 +34,7 @@
             android:layout_weight="1"
             android:background="#000000">
 
-            <com.pedro.library.view.OpenGlView
+            <android.view.SurfaceView
                 android:id="@+id/surfaceView"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
@@ -50,7 +50,7 @@
                 android:layout_height="match_parent"
                 android:visibility="gone">
 
-                <!-- Info Top Left (Dual Stream) -->
+                <!-- Info Top Left (Single Stream) -->
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -75,7 +75,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
-                            android:text="MAIN: rtsp://0.0.0.0:8554/stream"
+                            android:text="RTSP: rtsp://0.0.0.0:8554/stream"
                             android:textColor="#00FF00"
                             android:textSize="11sp"
                             android:textStyle="bold" />
@@ -96,7 +96,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
-                            android:text="SUB:  rtsp://0.0.0.0:8554/live"
+                            android:text="Same stream on /live or any path"
                             android:textColor="#FFFF00"
                             android:textSize="11sp"
                             android:textStyle="bold" />
@@ -295,6 +295,7 @@
                     android:id="@+id/etUser"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:saveEnabled="false"
                     android:textColor="#FFFFFF"
                     android:textSize="12sp" />
             </com.google.android.material.textfield.TextInputLayout>
@@ -315,6 +316,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="textPassword"
+                    android:saveEnabled="false"
                     android:textColor="#FFFFFF"
                     android:textSize="12sp" />
             </com.google.android.material.textfield.TextInputLayout>

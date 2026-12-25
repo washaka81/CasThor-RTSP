@@ -13,7 +13,9 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.IBinder;
 import android.util.Log;
+import android.view.Surface;
 import android.view.SurfaceHolder;
+import android.view.SurfaceView;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
@@ -22,6 +24,7 @@ import android.widget.ArrayAdapter;
 import android.widget.ScrollView;
 import android.widget.Spinner;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -36,11 +39,10 @@ import com.casthor.utils.NetworkUtils;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.textfield.TextInputEditText;
-import com.pedro.library.view.OpenGlView;
 
 public class MainActivity extends AppCompatActivity implements RtspServerService.LogListener, SurfaceHolder.Callback {
 
-    private static final String APP_VERSION = "1.0.2";
+    private static final String APP_VERSION = "1.0.3";
     private static final String KEY_BRIGHTNESS_DIM = "brightness_dim";
 
     private static final int REQ_PERMS_CORE = 1;
@@ -49,7 +51,8 @@ public class MainActivity extends AppCompatActivity implements RtspServerService
 
     private RtspServerService rtspService;
     private boolean isBound = false;
-    private OpenGlView surfaceView;
+    private boolean isBinding = false;
+    private SurfaceView surfaceView;
     private View hudOverlay;
     private View appBarLayout;
     private View controlsContainer;
@@ -69,14 +72,20 @@ public class MainActivity extends AppCompatActivity implements RtspServerService
         public void onServiceConnected(ComponentName name, IBinder service) {
             rtspService = ((RtspServerService.LocalBinder) service).getService();
             isBound = true;
+            isBinding = false;
             rtspService.addLogListener(MainActivity.this);
-            if (surfaceView.getHolder().getSurface().isValid()) {
-                rtspService.setView(surfaceView);
-                if (hasPermissions()) rtspService.startPreview();
+            rtspService.setPortraitMode(isPortrait());
+            SurfaceHolder holder = surfaceView.getHolder();
+            Surface surface = holder.getSurface();
+            if (hasPermissions() && surface != null && surface.isValid()) {
+                rtspService.setPreviewSurface(surface, surfaceView.getWidth(), surfaceView.getHeight());
             }
             updateUi(rtspService.isRunning());
         }
-        @Override public void onServiceDisconnected(ComponentName name) { isBound = false; }
+        @Override public void onServiceDisconnected(ComponentName name) {
+            isBound = false;
+            isBinding = false;
+        }
     };
 
     @Override
@@ -85,9 +94,9 @@ public class MainActivity extends AppCompatActivity implements RtspServerService
         setContentView(R.layout.activity_main);
 
         prefs = getSharedPreferences("CastThorPrefs", MODE_PRIVATE);
-        // Remove any legacy plaintext password persisted in older versions
-        if (prefs.contains("last_pass")) {
-            prefs.edit().remove("last_pass").apply();
+        // Remove any legacy credentials persisted in older versions
+        if (prefs.contains("last_pass") || prefs.contains("last_user")) {
+            prefs.edit().remove("last_pass").remove("last_user").apply();
         }
         isDimmed = prefs.getBoolean(KEY_BRIGHTNESS_DIM, false);
 
@@ -154,7 +163,7 @@ public class MainActivity extends AppCompatActivity implements RtspServerService
         spinnerResolution.setSelection(prefs.getInt("last_resolution", 1));
         spinnerCodec.setSelection(prefs.getInt("last_codec", 0));
         spinnerFps.setSelection(prefs.getInt("last_fps", 2));
-        etUser.setText(prefs.getString("last_user", ""));
+        etUser.setText("");
         etPort.setText(prefs.getString("last_port", "8554"));
 
         AdapterView.OnItemSelectedListener saveListener = new AdapterView.OnItemSelectedListener() {
@@ -187,7 +196,6 @@ public class MainActivity extends AppCompatActivity implements RtspServerService
         });
 
         if (hasPermissions()) {
-            startRtspService();
             requestNotificationPermissionIfNeeded();
         } else {
             requestPermissions();
@@ -245,15 +253,16 @@ public class MainActivity extends AppCompatActivity implements RtspServerService
             catch (NumberFormatException e) { Log.w("CastThor", "Invalid port number, using default", e); }
 
             // The RTSP server only enforces authentication when BOTH user and password are
-            // set. A user without a password would silently publish an open stream on the
-            // LAN, so refuse to start instead of downgrading the security silently.
-            if (!user.isEmpty() && pass.isEmpty()) {
-                appendLog("ERROR: Authentication needs both user and password. Type the password or clear the user to stream without authentication.");
+            // set. A half-filled pair would either silently publish an open stream or ignore
+            // the password field, so refuse to start instead of downgrading security silently.
+            if (user.isEmpty() != pass.isEmpty()) {
+                String message = "Authentication needs both user and password. Fill both fields or leave both empty to stream without authentication.";
+                appendLog("ERROR: " + message);
+                Toast.makeText(this, message, Toast.LENGTH_LONG).show();
                 return;
             }
-            
+
             prefs.edit()
-                .putString("last_user", user)
                 .putString("last_port", String.valueOf(port))
                 .apply();
             
@@ -268,6 +277,7 @@ public class MainActivity extends AppCompatActivity implements RtspServerService
             else if (fpsSelection == 2) fps = 30;
             else if (fpsSelection == 3) fps = 60;
             
+            rtspService.setPortraitMode(isPortrait());
             rtspService.setAuth(user, pass);
             rtspService.setPort(port);
             rtspService.setStreamOptions(width, height, fps, codecSelection == 1 ? "H265" : "H264");
@@ -402,42 +412,68 @@ public class MainActivity extends AppCompatActivity implements RtspServerService
             enterPortraitMode();
         }
         
-        surfaceView.post(() -> {
-            if (isBound && rtspService != null) rtspService.setView(surfaceView);
-        });
+        surfaceView.post(() -> surfaceView.requestLayout());
+    }
 
-        surfaceView.postDelayed(() -> {
-            if (isBound && rtspService != null) {
-                rtspService.setView(surfaceView);
-            }
-        }, 500);
-
-        surfaceView.postDelayed(() -> {
-            surfaceView.requestLayout();
-            if (isBound && rtspService != null) {
-                rtspService.setView(surfaceView);
-            }
-        }, 1000);
+    private boolean isPortrait() {
+        return getResources().getConfiguration().orientation != Configuration.ORIENTATION_LANDSCAPE;
     }
 
     @Override
     public void onConfigurationChanged(@NonNull Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
         updateFullscreenMode(newConfig.orientation);
+        if (isBound && rtspService != null) {
+            rtspService.setPortraitMode(newConfig.orientation != Configuration.ORIENTATION_LANDSCAPE);
+        }
     }
 
     @Override
     public void surfaceCreated(@NonNull SurfaceHolder holder) {
-        if (isBound && rtspService != null) {
-            rtspService.setView(surfaceView);
-            if (hasPermissions()) rtspService.startPreview();
+        if (isBound && rtspService != null && hasPermissions()) {
+            rtspService.setPortraitMode(isPortrait());
+            rtspService.setPreviewSurface(holder.getSurface(), surfaceView.getWidth(), surfaceView.getHeight());
         }
     }
 
     @Override public void surfaceChanged(@NonNull SurfaceHolder holder, int format, int width, int height) {
+        if (isBound && rtspService != null && hasPermissions()) {
+            rtspService.setPreviewSurface(holder.getSurface(), width, height);
+        }
     }
 
     @Override public void surfaceDestroyed(@NonNull SurfaceHolder holder) {
+        if (isBound && rtspService != null) {
+            rtspService.clearPreviewSurface();
+        }
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        if (hasPermissions()) startRtspService();
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        boolean streaming = isBound && rtspService != null && rtspService.isRunning();
+        if (rtspService != null) {
+            rtspService.onActivityHidden();
+            rtspService.removeLogListener(this);
+        }
+        if (isBound || isBinding) {
+            try {
+                unbindService(serviceConnection);
+            } catch (IllegalArgumentException ignored) {
+            }
+        }
+        isBound = false;
+        isBinding = false;
+        rtspService = null;
+        if (!streaming) {
+            stopService(new Intent(this, RtspServerService.class));
+        }
     }
 
     private void updateUi(boolean running) {
@@ -490,8 +526,8 @@ public class MainActivity extends AppCompatActivity implements RtspServerService
 
     private void updateHudUrls() {
         String baseUrl = buildRtspUrl();
-        hudUrl.setText("MAIN: " + baseUrl + "/stream");
-        hudUrlSub.setText("SUB:  " + baseUrl + "/live");
+        hudUrl.setText("RTSP: " + baseUrl + "/stream");
+        hudUrlSub.setText("Same stream on /live or any path");
     }
 
     private void appendLog(String message) {
@@ -540,16 +576,21 @@ public class MainActivity extends AppCompatActivity implements RtspServerService
     }
 
     private void startRtspService() {
+        if (isBound || isBinding) return;
         Intent intent = new Intent(this, RtspServerService.class);
-        startForegroundService(intent);
-        bindService(intent, serviceConnection, BIND_AUTO_CREATE);
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+            startForegroundService(intent);
+        } else {
+            startService(intent);
+        }
+        isBinding = bindService(intent, serviceConnection, BIND_AUTO_CREATE);
     }
 
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         if (requestCode == REQ_PERMS_CORE) {
-            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+            if (hasPermissions()) {
                 startRtspService();
             }
             requestNotificationPermissionIfNeeded();
@@ -560,9 +601,16 @@ public class MainActivity extends AppCompatActivity implements RtspServerService
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        if (isBound) {
+        if (rtspService != null) {
             rtspService.removeLogListener(this);
-            unbindService(serviceConnection);
+        }
+        if (isBound || isBinding) {
+            try {
+                unbindService(serviceConnection);
+            } catch (IllegalArgumentException ignored) {
+            }
+            isBound = false;
+            isBinding = false;
         }
     }
 }

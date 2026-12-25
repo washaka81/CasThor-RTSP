@@ -1,0 +1,1 @@
+CasThor RTSP 1.0.3: video keeps streaming in the background and with the screen off, with a Stop stream action in the notification. Fixes portrait framing, requires both user and password for authentication, removes unused permissions and fixes the description/HUD consistency.
