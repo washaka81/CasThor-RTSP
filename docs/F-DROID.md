@@ -5,8 +5,8 @@ Estado de la solicitud de inclusión en F-Droid a 2026-12-25.
 ## Enlaces
 
 - Merge Request: https://gitlab.com/fdroid/fdroiddata/-/merge_requests/52694
-- Pipeline actual: https://gitlab.com/washaka81/fdroiddata/-/pipelines/3247952293
-- Pipeline anterior verde: https://gitlab.com/washaka81/fdroiddata/-/pipelines/3247526446
+- Pipeline actual: https://gitlab.com/washaka81/fdroiddata/-/pipelines/3248027560
+- Pipeline anterior verde: https://gitlab.com/washaka81/fdroiddata/-/pipelines/3247952293
 - RFP: https://gitlab.com/fdroid/rfp/-/work_items/4580
 - Fork: https://gitlab.com/washaka81/fdroiddata
 - Rama: `com.casthor` → `master` de `fdroid/fdroiddata`
@@ -21,9 +21,14 @@ Estado de la solicitud de inclusión en F-Droid a 2026-12-25.
   «Can you put these patches in your repo directly?». Se movieron los
   parches propios al repositorio, los de srclibs externos a
   `fdroid/patches/`, y el hilo queda respondido y resuelto.
-- Pipeline del fork en la rama `com.casthor` (commit `7633dafe`) con
-  `fdroid build` y `check apk`: <https://gitlab.com/washaka81/fdroiddata/-/pipelines/3247952293>
-  (estado al cierre: `success`, 9/9 jobs en verde).
+- Pipeline del fork en la rama `com.casthor` (commit `7633dafe`,
+  pipeline `3247952293`) con `fdroid build` y `check apk`: verde 9/9.
+- **2026-12-25** — añadidas tres capturas reales editadas para
+  privacidad en `fastlane/metadata/android/en-US/images/phoneScreenshots/`
+  (commit `57ac7e5` en `main`); metadata actualizada al commit `57ac7e5`
+  en la rama `com.casthor` del fork (`0dd3e909`). Pipeline
+  `3248027560`: <https://gitlab.com/washaka81/fdroiddata/-/pipelines/3248027560>
+  (estado al cierre: success, 9/9 jobs en verde).
 - **2026-12-25** — publicada la versión `1.0.3` (`versionCode 7`), que
   resuelve los 6 hallazgos del hilo de prueba automatizada de GitLab
   (`discussion 4914d228`). El hilo queda respondido y resuelto.
@@ -47,13 +52,16 @@ Estado de la solicitud de inclusión en F-Droid a 2026-12-25.
 - `metadata/com.casthor.yml`
 - `srclibs/RootEncoder.yml`
 - `srclibs/RTSP-Server.yml`
+- `fastlane/metadata/android/en-US/images/phoneScreenshots/` (desde el
+  commit `57ac7e5` del repo de la app): `01-stream-rtsp-hud.png`,
+  `02-fullscreen-landscape.png`, `03-auth-validation.png`
 
 Metadata de la app:
 
 - Versión: `1.0.3` (`versionCode 7`).
-- Commit de build en metadata: `1dc68e093bef4799adfef987a33c8308a1e3b7f5`
-  (`main`, cambios de build sobre el código de 1.0.3); el tag `v1.0.3`
-  apunta a `d70984a03897757b549c5169372454ecd140dcad`.
+- Commit en metadata: `57ac7e50b05d6e50c98eab80325b826c40281ae9`
+  (`main`, incluye los cambios de build y las tres capturas); el tag
+  `v1.0.3` apunta a `d70984a03897757b549c5169372454ecd140dcad`.
 - `AutoUpdateMode: Version`, `UpdateCheckMode: Tags`.
 - `AutoName: CasThor RTSP`.
 - Sin `Summary` ni `Description` duplicados: se usan los de Fastlane en
@@ -130,6 +138,15 @@ Metadata de la app:
       `mavenLocal()` en `settings.gradle.kts` y `jvmTarget` 17 sin
       `jvmToolchain(17)`); el `prebuild` solo los aplica y publica en
       Maven Local. El commit de metadata pasa a `1dc68e0`.
+11. **Capturas reales editadas para privacidad**: se añadieron tres PNG
+    del Moto G85 5G en `fastlane/metadata/android/en-US/images/phoneScreenshots/`
+    (commit `57ac7e5`): `01-stream-rtsp-hud.png` (1080×2400, streaming
+    con HUD), `02-fullscreen-landscape.png` (2400×1080, pantalla
+    completa) y `03-auth-validation.png` (1080×2400, validación de
+    credenciales). Preview de cámara difuminada con blur gaussiano,
+    IP local sustituida por `192.168.1.50` en HUD y log, usuario `admin`
+    cambiado a `user`; PNG RGB sin EXIF. Metadata del fork actualizada
+    al commit `57ac7e5` (`0dd3e909`).
 
 ## Pendientes que puede plantear el revisor
 
@@ -141,8 +158,6 @@ del MR:
   porque deben publicarse en Maven Local antes de compilar la app.
 - **Reproducible builds**: no habilitado. F-Droid firmaría el APK con su
   clave; no hay `Binaries` ni `AllowedAPKSigningKeys`.
-- **Capturas**: `fastlane/.../images/phoneScreenshots/` está vacío. La
-  descripción enlaza la carpeta de Fastlane e indica que se añadirán.
 - **Etiqueta `waiting-on-response`**: sigue puesta al cierre del
   2026-12-25 pese a estar el MR al día y la pipeline verde; la cuenta
   `washaka81` no tiene permisos para modificarla y debe retirarla el
@@ -156,10 +171,10 @@ del MR:
 | Pipeline `fdroid build` + `check apk` | ✅ |
 | Sin instalar JDK adicional | ✅ sin toolchain JDK; JDK 21 del buildserver, target 17 |
 | `gradle` en vez de `./gradlew` en los srclibs | ✅ `gradlew-fdroid` con checksum |
-| Metadata válida, última versión, commit completo | ✅ 1.0.3 (7), commit de build `1dc68e0` |
+| Metadata válida, última versión, commit completo | ✅ 1.0.3 (7), commit `57ac7e5` |
 | Prebuild sin `sed`; parches versionados en `fdroid/patches/` | ✅ |
 | Fastlane: resumen, descripción, icono 512×512, changelog 7 | ✅ |
-| Capturas de móvil | ⏳ pendientes en `phoneScreenshots/` |
+| Capturas de móvil | ✅ 3 PNG editadas para privacidad en `phoneScreenshots/` |
 | Repos externos como submódulos | ⚠️ `srclibs` justificados por las versiones de Gradle |
 | Reproducible builds | ⚠️ sin APKs de referencia; F-Droid firmaría con su clave |
 
@@ -234,3 +249,7 @@ glab mr update 52694 -R fdroid/fdroiddata \
 - `7633dafe` — metadata de `com.casthor` con commit `1dc68e0` y
   `prebuild` solo con `patch` + publicación Maven Local; pipeline
   `3247952293`.
+- `57ac7e50` — `docs: añadir tres capturas de pantalla editadas para
+  privacidad` (`main`): PNG en `fastlane/.../phoneScreenshots/`.
+- `0dd3e909` — metadata de `com.casthor` con commit `57ac7e5` y
+  capturas en el repo de la app; pipeline `3248027560`.

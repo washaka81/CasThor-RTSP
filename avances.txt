@@ -3,6 +3,8 @@ ESTADO: Release 1.0.3 (7) publicada - MR de inclusión en F-Droid abierto, merge
 FECHA: 25 de diciembre, 2026
 
 LOGROS (DONE):
+- Capturas reales del Moto G85 5G editadas para privacidad en fastlane/metadata/android/en-US/images/phoneScreenshots/: 01-stream-rtsp-hud.png (1080x2400), 02-fullscreen-landscape.png (2400x1080) y 03-auth-validation.png (1080x2400). Preview de cámara difuminada, IP local sustituida por 192.168.1.50 y usuario admin cambiado a user; sin EXIF. Commit 57ac7e5 subido a GitHub.
+- F-Droid actualizado: metadata/com.casthor.yml y rama com.casthor del fork washaka81/fdroiddata (commit 0dd3e90) apuntan al commit 57ac7e5 (1.0.3/7) con las capturas; pipeline 3248027560 (estado al cierre: success).
 - Revisión de linsui (25/12 19:07 UTC, discusión 79902bca): parches de F-Droid movidos al repo. build.gradle incluye mavenLocal() antes de JitPack; app/build.gradle hace condicional la firma release (sin keystore -> app-release-unsigned.apk); parches de RootEncoder@2.7.2 y RTSP-Server@1.4.1 versionados en fdroid/patches/ y aplicados en prebuild; metadata sin sed y con commit de build 1dc68e0 (misma versión 1.0.3/7).
 - Verificación de parches: aplicación con patch -p1 en clones limpios de los tags; publicación Maven Local de RootEncoder (grupo com.github.pedroSG94.RootEncoder, BUILD SUCCESSFUL 4m05s, 208 tareas) y RTSP-Server (artifact RTSP-Server, BUILD SUCCESSFUL 1m41s, 28 tareas). App: assembleDebug + lintDebug (0 errores, 76 warnings preexistentes), assembleRelease estilo F-Droid sin keystore (BUILD SUCCESSFUL 53s, 40 tareas, app-release-unsigned.apk).
 - F-Droid fork washaka81/fdroiddata rama com.casthor actualizada (commit 7633dafe) hacia el commit de build 1dc68e0; pipeline 3247952293 (estado al cierre: success).
@@ -27,12 +29,12 @@ LOGROS ANTERIORES (resumen):
 
 PENDIENTES (TODO):
 - F-Droid: esperar prueba funcional y merge por un maintainer (linsui indicó que hay cola larga de MRs). Mantener el MR actualizado si se publica una versión nueva.
-- Capturas de móvil: añadir imágenes reales a fastlane/metadata/android/en-US/images/phoneScreenshots/ (la carpeta está vacía).
 - No bloqueantes explicados en el MR: srclibs en lugar de submódulos (RootEncoder/RTSP-Server se publican a Maven Local) y reproducible builds sin Binaries/AllowedAPKSigningKeys.
 - Validaciones de hardware pendientes: estabilidad térmica 30 min a 1080p, soporte real 2K/1440p en Moto G85 y persistencia de FPS validada por usuario.
 - Etiqueta waiting-on-response sigue puesta en el MR; solo el maintainer puede retirarla (la cuenta washaka81 no tiene rol en fdroiddata).
 
 NOTAS TÉCNICAS:
+- Capturas editadas con PIL: preview de cámara con GaussianBlur(38) e inpainting previo de zonas UI, HUD reconstruido con overlay #99000000 al 40% y fuente Roboto del dispositivo, IP 192.168.1.23 -> 192.168.1.50 en HUD/log, usuario admin -> user con cursor naranja; PNG RGB sin EXIF (272K/421K/272K).
 - F-Droid: el prebuild ya no usa sed; fdroid/patches/rootencoder.patch fija el grupo local com.github.pedroSG94.RootEncoder y jvmTarget 17 sin toolchain; fdroid/patches/rtsp-server.patch añade mavenLocal() en settings, publica artifactId RTSP-Server y jvmTarget 17. App resuelve mavenLocal antes de JitPack y mantiene fallback JitPack en builds normales.
 - Release signing: signingConfig release solo se aplica si existe ~/.android/keystore.properties o algún KEYSTORE_*; sin configuración el APK release sale unsigned (flujo F-Droid).
 - El streaming en segundo plano no depende del SurfaceView: GlStreamInterface dibuja en EGL offscreen y el preview es una salida adicional; stopPreview() en streaming desacopla solo el preview.
