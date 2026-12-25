@@ -1,0 +1,56 @@
+# Changelog — CasThor RTSP
+
+Todos los cambios relevantes del proyecto. El formato sigue Keep a Changelog
+y las versiones usan [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+Sin cambios pendientes al cierre de la sesión del 2026-12-25.
+
+## [1.0.3] - 2026-12-25
+
+Release `v1.0.3` (`versionCode 7`), commit `d70984a0`; acta de cierre:
+[`docs/001-cierre-sesion-2026-12-25.md`](docs/001-cierre-sesion-2026-12-25.md).
+
+### Añadido
+- Streaming en segundo plano con `RtspServerStream`/`GlStreamInterface` offscreen: el vídeo continúa al ocultar la app o apagar la pantalla y la vista previa se reengancha al volver.
+- Acción **Stop stream** en la notificación del foreground service y limpieza del servicio/cámara al salir sin stream o con `onTaskRemoved`.
+- `FOREGROUND_SERVICE_MICROPHONE` y tipo de servicio `camera|microphone` para audio en segundo plano.
+- Changelog Fastlane `7.txt` y metadata F-Droid de `1.0.3 (7)`.
+
+### Corregido
+- Autenticación: se rechaza iniciar si solo se rellena usuario o contraseña, con aviso visible (Toast + log).
+- Credenciales: ya no se persiste el usuario; se eliminan `last_user`/`last_pass` legacy y los campos tienen `saveEnabled=false`.
+- Retrato: `prepareVideo` con rotación 90 y tamaño de encoder coherente (1080x1920 para 1080p), sin banda negra del 44 %.
+- HUD y descripción de un único stream: se retiran `MAIN:`/`SUB:`; `/live` y cualquier ruta sirven el mismo stream.
+- Permisos sin uso eliminados (`WAKE_LOCK`, `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE`); mensajes y cadenas pasados a inglés.
+- F-Droid: MR `!52694` actualizado, pipeline `3247526446` verde y los 8 hilos resolubles resueltos.
+
+## [1.0.2] - 2026-10-19
+
+Release `v1.0.2` (`versionCode 6`), commit `05497ac`.
+
+### Corregido
+- La contraseña RTSP ya no se escribe en `SharedPreferences`; se borra el valor legacy `last_pass`.
+- Se rechaza el stream con usuario sin contraseña en lugar de publicarlo abierto.
+- `POST_NOTIFICATIONS` deja de ser requisito para previsualizar/emitir en Android 13+.
+- `proguard-rules.pro` termina en newline y aplica `-dontwarn` de `StaticLoggerBinder`; R8 release verificada.
+
+## [1.0.1] - 2026-10-15
+
+Release `v1.0.1` (`versionCode 5`), commit `f6fb958`.
+
+### Corregido
+- Gradle wrapper 8.7 fijado con `distributionSha256Sum` y wrapper regenerado.
+
+## [1.0.0] - 2026-10-15
+
+Release inicial `v1.0.0` (`versionCode 4`), commit `2efc2b7`.
+
+### Añadido
+- App de cámara RTSP con H.264/H.265, audio AAC 44.1 kHz/128 kbps, HUD con URL, GOP de 1 s, configuración de resolución/FPS/puerto y metadata Fastlane/F-Droid inicial.
+
+[1.0.3]: https://github.com/washaka81/CasThor-RTSP/releases/tag/v1.0.3
+[1.0.2]: https://github.com/washaka81/CasThor-RTSP/releases/tag/v1.0.2
+[1.0.1]: https://github.com/washaka81/CasThor-RTSP/releases/tag/v1.0.1
+[1.0.0]: https://github.com/washaka81/CasThor-RTSP/releases/tag/v1.0.0
