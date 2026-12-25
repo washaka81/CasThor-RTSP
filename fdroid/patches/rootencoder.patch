@@ -1,0 +1,146 @@
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 754f333..731e368 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -26,7 +26,9 @@ android {
+     targetCompatibility = JavaVersion.VERSION_17
+   }
+   kotlin {
+-    jvmToolchain(17)
++    compilerOptions {
++        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
++    }
+   }
+   buildFeatures {
+     buildConfig = true
+diff --git a/build.gradle.kts b/build.gradle.kts
+index 65fe4e2..a8c49f2 100644
+--- a/build.gradle.kts
++++ b/build.gradle.kts
+@@ -1,5 +1,5 @@
+ allprojects {
+-  group = "com.github.pedroSG94"
++  group = "com.github.pedroSG94.RootEncoder"
+   version = "2.7.2"
+ 
+   plugins.withType<PublishingPlugin> {
+diff --git a/common/build.gradle.kts b/common/build.gradle.kts
+index 1846510..5e5f2f9 100644
+--- a/common/build.gradle.kts
++++ b/common/build.gradle.kts
+@@ -24,7 +24,9 @@ android {
+         targetCompatibility = JavaVersion.VERSION_17
+     }
+     kotlin {
+-        jvmToolchain(17)
++        compilerOptions {
++            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
++        }
+     }
+     publishing {
+         singleVariant("release")
+diff --git a/encoder/build.gradle.kts b/encoder/build.gradle.kts
+index 4bf3891..4bfc7fc 100644
+--- a/encoder/build.gradle.kts
++++ b/encoder/build.gradle.kts
+@@ -23,7 +23,9 @@ android {
+     targetCompatibility = JavaVersion.VERSION_17
+   }
+   kotlin {
+-    jvmToolchain(17)
++    compilerOptions {
++        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
++    }
+   }
+   buildFeatures {
+     buildConfig = true
+diff --git a/extra-sources/build.gradle.kts b/extra-sources/build.gradle.kts
+index 04f1a0b..c37688c 100644
+--- a/extra-sources/build.gradle.kts
++++ b/extra-sources/build.gradle.kts
+@@ -23,7 +23,9 @@ android {
+         targetCompatibility = JavaVersion.VERSION_17
+     }
+     kotlin {
+-        jvmToolchain(17)
++        compilerOptions {
++            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
++        }
+     }
+     publishing {
+         singleVariant("release")
+diff --git a/library/build.gradle.kts b/library/build.gradle.kts
+index 8b2effc..09f0ac4 100644
+--- a/library/build.gradle.kts
++++ b/library/build.gradle.kts
+@@ -23,7 +23,9 @@ android {
+     targetCompatibility = JavaVersion.VERSION_17
+   }
+   kotlin {
+-    jvmToolchain(17)
++    compilerOptions {
++        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
++    }
+   }
+   publishing {
+     singleVariant("release")
+diff --git a/rtmp/build.gradle.kts b/rtmp/build.gradle.kts
+index 2ba0b0e..4a064e4 100644
+--- a/rtmp/build.gradle.kts
++++ b/rtmp/build.gradle.kts
+@@ -23,7 +23,9 @@ android {
+     targetCompatibility = JavaVersion.VERSION_17
+   }
+   kotlin {
+-    jvmToolchain(17)
++    compilerOptions {
++        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
++    }
+   }
+   publishing {
+     singleVariant("release")
+diff --git a/rtsp/build.gradle.kts b/rtsp/build.gradle.kts
+index eb218a6..e5dd71f 100644
+--- a/rtsp/build.gradle.kts
++++ b/rtsp/build.gradle.kts
+@@ -23,7 +23,9 @@ android {
+     targetCompatibility = JavaVersion.VERSION_17
+   }
+   kotlin {
+-    jvmToolchain(17)
++    compilerOptions {
++        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
++    }
+   }
+   buildFeatures {
+     buildConfig = true
+diff --git a/srt/build.gradle.kts b/srt/build.gradle.kts
+index d9781a8..0a81b15 100644
+--- a/srt/build.gradle.kts
++++ b/srt/build.gradle.kts
+@@ -23,7 +23,9 @@ android {
+         targetCompatibility = JavaVersion.VERSION_17
+     }
+     kotlin {
+-        jvmToolchain(17)
++        compilerOptions {
++            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
++        }
+     }
+     publishing {
+         singleVariant("release")
+diff --git a/udp/build.gradle.kts b/udp/build.gradle.kts
+index 2ec4a75..92c0728 100644
+--- a/udp/build.gradle.kts
++++ b/udp/build.gradle.kts
+@@ -23,7 +23,9 @@ android {
+     targetCompatibility = JavaVersion.VERSION_17
+   }
+   kotlin {
+-    jvmToolchain(17)
++    compilerOptions {
++        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
++    }
+   }
+   publishing {
+     singleVariant("release")

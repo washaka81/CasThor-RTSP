@@ -1,0 +1,51 @@
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 9a2259a..b228211 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -25,7 +25,9 @@ android {
+         targetCompatibility = JavaVersion.VERSION_17
+     }
+     kotlin {
+-        jvmToolchain(17)
++        compilerOptions {
++            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
++        }
+     }
+ }
+ 
+diff --git a/rtspserver/build.gradle.kts b/rtspserver/build.gradle.kts
+index 42dcb89..ad6c5fd 100644
+--- a/rtspserver/build.gradle.kts
++++ b/rtspserver/build.gradle.kts
+@@ -23,7 +23,9 @@ android {
+         targetCompatibility = JavaVersion.VERSION_17
+     }
+     kotlin {
+-        jvmToolchain(17)
++        compilerOptions {
++            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
++        }
+     }
+     publishing {
+         singleVariant("release")
+@@ -40,7 +42,7 @@ afterEvaluate {
+ 
+                 // You can then customize attributes of the publication as shown below.
+                 groupId = project.group.toString()
+-                artifactId = "rtspserver"
++                artifactId = "RTSP-Server"
+                 version = project.version.toString()
+             }
+         }
+diff --git a/settings.gradle.kts b/settings.gradle.kts
+index cba0c85..a2a843e 100644
+--- a/settings.gradle.kts
++++ b/settings.gradle.kts
+@@ -15,6 +15,7 @@ dependencyResolutionManagement {
+     repositories {
+         google()
+         mavenCentral()
++        mavenLocal()
+         maven { url = uri("https://jitpack.io") }
+     }
+ }

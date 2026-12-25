@@ -8,6 +8,11 @@ def keystorePropsFile = new File(System.getProperty("user.home") + "/.android/ke
 if (keystorePropsFile.exists()) {
     keystoreProps.load(keystorePropsFile.newDataInputStream())
 }
+def keystoreEnvConfigured = System.getenv("KEYSTORE_PATH") ||
+    System.getenv("KEYSTORE_STORE_PASSWORD") ||
+    System.getenv("KEYSTORE_KEY_ALIAS") ||
+    System.getenv("KEYSTORE_KEY_PASSWORD")
+def releaseSigningConfigured = keystorePropsFile.exists() || keystoreEnvConfigured
 
 android {
     namespace 'com.casthor'
@@ -32,7 +37,9 @@ android {
 
     buildTypes {
         release {
-            signingConfig signingConfigs.release
+            if (releaseSigningConfigured) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
