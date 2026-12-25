@@ -5,7 +5,12 @@ y las versiones usan [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-Sin cambios pendientes al cierre de la sesión del 2026-12-25.
+Cambios de build posteriores a `1.0.3` para atender la revisión de F-Droid
+(`docs/002-cierre-sesion-2026-12-25.md`); no cambia la versión de la app.
+
+### Cambiado
+- Parches de F-Droid aplicados directamente en el repositorio: `mavenLocal()` en `build.gradle`, firma release condicional en `app/build.gradle` (sin keystore genera `app-release-unsigned.apk`) y parches de `RootEncoder`/`RTSP-Server` versionados en `fdroid/patches/`.
+- `metadata/com.casthor.yml`: `prebuild` sin `sed`; solo aplica los parches de `fdroid/patches/` y publica los srclibs en Maven Local. Commit de build actualizado a `1dc68e0` manteniendo `1.0.3` (`versionCode 7`).
 
 ## [1.0.3] - 2026-12-25
 

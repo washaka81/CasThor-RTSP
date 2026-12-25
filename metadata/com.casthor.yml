@@ -16,7 +16,7 @@ Repo: https://github.com/washaka81/CasThor-RTSP.git
 Builds:
   - versionName: 1.0.3
     versionCode: 7
-    commit: d70984a03897757b549c5169372454ecd140dcad
+    commit: 1dc68e093bef4799adfef987a33c8308a1e3b7f5
     subdir: app
     gradle:
       - yes
@@ -24,23 +24,8 @@ Builds:
       - RootEncoder@2.7.2
       - RTSP-Server@1.4.1
     prebuild:
-      - sed -i 's|^org.gradle.java.home|#org.gradle.java.home|' ../gradle.properties
-      - sed -i '/maven.*jitpack/a\        mavenLocal()' ../build.gradle
-      - sed -i 
-        's|com.github.pedroSG94.RootEncoder:library:2.7.2|com.github.pedroSG94:library:2.7.2|'
-        build.gradle
-      - sed -i 
-        's|com.github.pedroSG94:RTSP-Server:1.4.1|com.github.pedroSG94:rtspserver:1.4.1|'
-        build.gradle
-      - pushd $$RTSP-Server$$
-      - sed -i 's|com.github.pedroSG94.RootEncoder:library|com.github.pedroSG94:library|'
-        gradle/libs.versions.toml
-      - sed -i '/jitpack/a\            mavenLocal()' settings.gradle.kts
-      - popd
-      - sed -i 's|jvmToolchain(17)|compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
-        }|' $$RootEncoder$$/*/build.gradle.kts
-      - sed -i 's|jvmToolchain(17)|compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
-        }|' $$RTSP-Server$$/*/build.gradle.kts
+      - patch -p1 -d $$RootEncoder$$ < ../fdroid/patches/rootencoder.patch
+      - patch -p1 -d $$RTSP-Server$$ < ../fdroid/patches/rtsp-server.patch
       - pushd $$RootEncoder$$
       - gradle :library:publishToMavenLocal :encoder:publishToMavenLocal :rtmp:publishToMavenLocal
         :rtsp:publishToMavenLocal :srt:publishToMavenLocal :udp:publishToMavenLocal
@@ -49,7 +34,6 @@ Builds:
       - pushd $$RTSP-Server$$
       - gradle :rtspserver:publishToMavenLocal
       - popd
-      - sed -i '/signingConfig /d' build.gradle
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags

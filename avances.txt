@@ -3,6 +3,10 @@ ESTADO: Release 1.0.3 (7) publicada - MR de inclusión en F-Droid abierto, merge
 FECHA: 25 de diciembre, 2026
 
 LOGROS (DONE):
+- Revisión de linsui (25/12 19:07 UTC, discusión 79902bca): parches de F-Droid movidos al repo. build.gradle incluye mavenLocal() antes de JitPack; app/build.gradle hace condicional la firma release (sin keystore -> app-release-unsigned.apk); parches de RootEncoder@2.7.2 y RTSP-Server@1.4.1 versionados en fdroid/patches/ y aplicados en prebuild; metadata sin sed y con commit de build 1dc68e0 (misma versión 1.0.3/7).
+- Verificación de parches: aplicación con patch -p1 en clones limpios de los tags; publicación Maven Local de RootEncoder (grupo com.github.pedroSG94.RootEncoder, BUILD SUCCESSFUL 4m05s, 208 tareas) y RTSP-Server (artifact RTSP-Server, BUILD SUCCESSFUL 1m41s, 28 tareas). App: assembleDebug + lintDebug (0 errores, 76 warnings preexistentes), assembleRelease estilo F-Droid sin keystore (BUILD SUCCESSFUL 53s, 40 tareas, app-release-unsigned.apk).
+- F-Droid fork washaka81/fdroiddata rama com.casthor actualizada (commit 7633dafe) hacia el commit de build 1dc68e0; pipeline 3247952293 (estado al cierre: success).
+- Documentación: docs/F-DROID.md, README, AGENTS.md, CHANGELOG.md y avances.txt actualizados; acta docs/002-cierre-sesion-2026-12-25.md.
 - Release 1.0.3 (7): tag v1.0.3, commit d70984a03897757b549c5169372454ecd140dcad y GitHub Release publicada.
 - Streaming en segundo plano: RtspServerService usa RtspServerStream/GlStreamInterface con EGL offscreen. El vídeo continúa al ocultar la app o apagar la pantalla; la vista previa (SurfaceView) solo se desacopla y reengancha.
 - Ciclo de vida de cámara/servicio: al salir sin stream o tras STOP STREAM se libera preview, servicio y cámara; onTaskRemoved limpia un servicio ocioso. La notificación del foreground service tiene acción "Stop stream".
@@ -29,6 +33,8 @@ PENDIENTES (TODO):
 - Etiqueta waiting-on-response sigue puesta en el MR; solo el maintainer puede retirarla (la cuenta washaka81 no tiene rol en fdroiddata).
 
 NOTAS TÉCNICAS:
+- F-Droid: el prebuild ya no usa sed; fdroid/patches/rootencoder.patch fija el grupo local com.github.pedroSG94.RootEncoder y jvmTarget 17 sin toolchain; fdroid/patches/rtsp-server.patch añade mavenLocal() en settings, publica artifactId RTSP-Server y jvmTarget 17. App resuelve mavenLocal antes de JitPack y mantiene fallback JitPack en builds normales.
+- Release signing: signingConfig release solo se aplica si existe ~/.android/keystore.properties o algún KEYSTORE_*; sin configuración el APK release sale unsigned (flujo F-Droid).
 - El streaming en segundo plano no depende del SurfaceView: GlStreamInterface dibuja en EGL offscreen y el preview es una salida adicional; stopPreview() en streaming desacopla solo el preview.
 - StreamBase.prepareVideo requiere que preview/stream estén detenidos; para cambiar orientación en preview se descarta y recrea el RtspServerStream.
 - El puerto se fija al construir RtspServer; setPort reconstruye la instancia solo si no hay stream activo.

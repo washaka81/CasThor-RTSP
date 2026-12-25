@@ -1,7 +1,7 @@
 # Build/Lint/Test Commands
 - Build: `./gradlew assembleDebug`
 - Lint: `./gradlew lintDebug`
-- Release verification (F-Droid style): remove `signingConfig` line from a copy of `app/build.gradle` and run `./gradlew assembleRelease`
+- Release verification (F-Droid style): `./gradlew assembleRelease` with no `~/.android/keystore.properties` and no `KEYSTORE_*` env vars; signing is conditional and produces `app-release-unsigned.apk`.
 - Test: `./gradlew test` (no unit tests yet; validate with build/lint/release and manual/emulator checks)
 - Single test (when tests exist): `./gradlew test --tests <TestClassName>`
 
@@ -45,8 +45,9 @@
 - AndroidX AppCompat 1.7.0+
 - Material Components 1.12.0
 - ConstraintLayout 2.2.0
-- RootEncoder 2.7.2 (JitPack locally; srclibs in F-Droid metadata)
-- RTSP-Server 1.4.1
+- RootEncoder 2.7.2 (JitPack locally; srclibs in F-Droid metadata with `fdroid/patches/rootencoder.patch`)
+- RTSP-Server 1.4.1 (srclibs in F-Droid metadata with `fdroid/patches/rtsp-server.patch`)
+- `build.gradle` includes `mavenLocal()` before JitPack; F-Droid prebuild publishes patched srclibs to Maven Local and the app resolves them from there.
 - ProGuard rules in `app/proguard-rules.pro`
 
 # Key Files
@@ -55,6 +56,7 @@
 - `AndroidManifest.xml`: permissions and foreground service types
 - `app/build.gradle`: version (`1.0.3` / `7`), Java 17, dependencies
 - `metadata/com.casthor.yml`: F-Droid metadata copy
+- `fdroid/patches/`: patches applied in F-Droid prebuild to external srclibs (`rootencoder.patch`, `rtsp-server.patch`)
 - `fastlane/metadata/android/en-US/`: descriptions, changelogs and icon
 - `docs/F-DROID.md`: F-Droid MR status, review history and update instructions
 

@@ -5,8 +5,8 @@ Estado de la solicitud de inclusión en F-Droid a 2026-12-25.
 ## Enlaces
 
 - Merge Request: https://gitlab.com/fdroid/fdroiddata/-/merge_requests/52694
-- Pipeline actual: https://gitlab.com/washaka81/fdroiddata/-/pipelines/3247526446
-- Pipeline anterior verde: https://gitlab.com/washaka81/fdroiddata/-/pipelines/3091695606
+- Pipeline actual: https://gitlab.com/washaka81/fdroiddata/-/pipelines/3247952293
+- Pipeline anterior verde: https://gitlab.com/washaka81/fdroiddata/-/pipelines/3247526446
 - RFP: https://gitlab.com/fdroid/rfp/-/work_items/4580
 - Fork: https://gitlab.com/washaka81/fdroiddata
 - Rama: `com.casthor` → `master` de `fdroid/fdroiddata`
@@ -16,14 +16,19 @@ Estado de la solicitud de inclusión en F-Droid a 2026-12-25.
 - MR **abierto**, sin conflictos y técnicamente `mergeable`.
 - Título: `New app: CasThor RTSP`.
 - Descripción: plantilla oficial de F-Droid completa y actualizada a 1.0.3.
-- Pipeline **verde** en el commit `f3ba5ccc`; pasan todos los jobs,
-  incluidos `fdroid build` y `check apk`:
-  <https://gitlab.com/washaka81/fdroiddata/-/pipelines/3247526446>.
+- **2026-12-25 (19:07 UTC)** — el maintainer **linsui** abrió la
+  discusión `79902bca` sobre `metadata/com.casthor.yml`:
+  «Can you put these patches in your repo directly?». Se movieron los
+  parches propios al repositorio, los de srclibs externos a
+  `fdroid/patches/`, y el hilo queda respondido y resuelto.
+- Pipeline del fork en la rama `com.casthor` (commit `7633dafe`) con
+  `fdroid build` y `check apk`: <https://gitlab.com/washaka81/fdroiddata/-/pipelines/3247952293>
+  (estado al cierre: `success`, 9/9 jobs en verde).
 - **2026-12-25** — publicada la versión `1.0.3` (`versionCode 7`), que
   resuelve los 6 hallazgos del hilo de prueba automatizada de GitLab
   (`discussion 4914d228`). El hilo queda respondido y resuelto.
-- Todos los hilos resolubles del MR están cerrados, incluidos
-  «Don't install jdk».
+- Los 9 hilos resolubles del MR están cerrados, incluidos
+  «Don't install jdk» y el de los parches directos.
 - **2026-11-20 (09:08 UTC)** — el maintainer **linsui** respondió:
 
   > This MR is mostly ready. We'll test it later. If everything works well
@@ -46,11 +51,16 @@ Estado de la solicitud de inclusión en F-Droid a 2026-12-25.
 Metadata de la app:
 
 - Versión: `1.0.3` (`versionCode 7`).
-- Commit: `d70984a03897757b549c5169372454ecd140dcad` (tag `v1.0.3`).
+- Commit de build en metadata: `1dc68e093bef4799adfef987a33c8308a1e3b7f5`
+  (`main`, cambios de build sobre el código de 1.0.3); el tag `v1.0.3`
+  apunta a `d70984a03897757b549c5169372454ecd140dcad`.
 - `AutoUpdateMode: Version`, `UpdateCheckMode: Tags`.
 - `AutoName: CasThor RTSP`.
 - Sin `Summary` ni `Description` duplicados: se usan los de Fastlane en
   `fastlane/metadata/android/en-US/`.
+- `prebuild` sin `sed`: aplica `fdroid/patches/rootencoder.patch` y
+  `fdroid/patches/rtsp-server.patch` a los srclibs y los publica en
+  Maven Local.
 
 ## Correcciones aplicadas durante la revisión
 
@@ -78,8 +88,8 @@ Metadata de la app:
    de la distribución; no se usa el JAR del wrapper.
 8. **Sin rutas de JDK en el proyecto**: se eliminó
    `org.gradle.java.home=/usr/lib/jvm/java-17-openjdk` de
-   `gradle.properties` en `main`. El `prebuild` conserva el `sed` como
-   no-op por compatibilidad con el formato de `rewritemeta`.
+   `gradle.properties` en `main`; el `sed` del `prebuild` se eliminó al
+   aplicar los parches directamente en el repo (punto 10).
 9. **Hallazgos del test automatizado (1.0.3 / 7)**: se atendieron los 6
    puntos del hilo `4914d228`:
    - **Credenciales**: si solo se rellena usuario o contraseña, la app
@@ -106,6 +116,20 @@ Metadata de la app:
    - Verificación local: `assembleDebug`, `lintDebug` y
      `assembleRelease` (con `signingConfig` eliminado como en F-Droid)
      completados correctamente.
+10. **Parches directos en el repo (comentario de linsui, 25/12
+    19:07 UTC)**: se eliminaron todos los `sed` del `prebuild`:
+    - En el repo propio: `mavenLocal()` antes de JitPack en
+      `build.gradle` y firma release condicional en `app/build.gradle`
+      (sin `~/.android/keystore.properties` ni `KEYSTORE_*` genera
+      `app-release-unsigned.apk`; el build normal sigue usando JitPack
+      si no hay artefactos locales).
+    - En srclibs externos (`RootEncoder@2.7.2`, `RTSP-Server@1.4.1`):
+      parches versionados en `fdroid/patches/rootencoder.patch` y
+      `fdroid/patches/rtsp-server.patch` (grupo local
+      `com.github.pedroSG94.RootEncoder`, artifact `RTSP-Server`,
+      `mavenLocal()` en `settings.gradle.kts` y `jvmTarget` 17 sin
+      `jvmToolchain(17)`); el `prebuild` solo los aplica y publica en
+      Maven Local. El commit de metadata pasa a `1dc68e0`.
 
 ## Pendientes que puede plantear el revisor
 
@@ -132,7 +156,8 @@ del MR:
 | Pipeline `fdroid build` + `check apk` | ✅ |
 | Sin instalar JDK adicional | ✅ sin toolchain JDK; JDK 21 del buildserver, target 17 |
 | `gradle` en vez de `./gradlew` en los srclibs | ✅ `gradlew-fdroid` con checksum |
-| Metadata válida, última versión, commit completo | ✅ 1.0.3 (7) |
+| Metadata válida, última versión, commit completo | ✅ 1.0.3 (7), commit de build `1dc68e0` |
+| Prebuild sin `sed`; parches versionados en `fdroid/patches/` | ✅ |
 | Fastlane: resumen, descripción, icono 512×512, changelog 7 | ✅ |
 | Capturas de móvil | ⏳ pendientes en `phoneScreenshots/` |
 | Repos externos como submódulos | ⚠️ `srclibs` justificados por las versiones de Gradle |
@@ -203,4 +228,9 @@ glab mr update 52694 -R fdroid/fdroiddata \
   test automatizado de GitLab (streaming en segundo plano, cámara,
   retrato, autenticación, permisos y textos); tag `v1.0.3`.
 - `f3ba5ccc` — metadata de `com.casthor` actualizada a 1.0.3 (7) y
-  commit `d70984a0`; pipeline verde actual.
+  commit `d70984a0`; pipeline verde anterior.
+- `1dc68e093` — `build: aplicar parches de F-Droid directamente en el
+  repo` (`main`): `mavenLocal()`, firma condicional y `fdroid/patches/`.
+- `7633dafe` — metadata de `com.casthor` con commit `1dc68e0` y
+  `prebuild` solo con `patch` + publicación Maven Local; pipeline
+  `3247952293`.
