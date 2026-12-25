@@ -119,10 +119,12 @@ del MR:
   clave; no hay `Binaries` ni `AllowedAPKSigningKeys`.
 - **Capturas**: `fastlane/.../images/phoneScreenshots/` está vacío. La
   descripción enlaza la carpeta de Fastlane e indica que se añadirán.
-- **Etiqueta `waiting-on-response`**: puede reaparecer si el bot reacciona
-  a una pipeline fallida. Se elimina cuando el MR está al día.
+- **Etiqueta `waiting-on-response`**: sigue puesta al cierre del
+  2026-12-25 pese a estar el MR al día y la pipeline verde; la cuenta
+  `washaka81` no tiene permisos para modificarla y debe retirarla el
+  maintainer. Puede reaparecer si el bot reacciona a una pipeline fallida.
 
-## Auditoría de políticas (2026-11-19)
+## Auditoría de políticas (2026-12-25)
 
 | Punto | Estado |
 |---|---|
@@ -144,6 +146,12 @@ del MR:
   MRs de la cola acelera la revisión, según la respuesta de `linsui`.
 - Vigilar las notificaciones del MR por si el maintainer pide algún cambio
   durante la prueba.
+- Criterio de cierre de la inclusión: MR `!52694` en estado `merged` en
+  `fdroid/fdroiddata` y app publicada en el índice de F-Droid; solo puede
+  completarlo un maintainer (la rama `master` está protegida).
+- No abrir una versión nueva (bump en `app/build.gradle`, tag, release,
+  metadata y pipeline) hasta que exista un cambio de código o una petición
+  concreta del maintainer.
 
 ## Cómo actualizar el MR
 

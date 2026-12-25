@@ -1,32 +1,37 @@
-PROYECTO: CasThor Pro V1
-ESTADO: Fase V1 Alcanzada - Housekeeping y Limpieza
-FECHA: 18 de Mayo, 2026
+PROYECTO: CasThor RTSP
+ESTADO: Release 1.0.3 (7) publicada - MR de inclusión en F-Droid abierto, mergeable y con pipeline verde
+FECHA: 25 de diciembre, 2026
 
 LOGROS (DONE):
-- Branding Consolidado: Purga de referencias a "CastThor" (con 't') y "V3". Ahora es "CasThor Pro V1".
-- Interfaz Edge-to-Edge Total: Migración a `WindowInsetsController` (Android 11+) y uso de `FLAG_LAYOUT_NO_LIMITS` para inmersión absoluta en el Moto G85.
-- HUD Profesional en Landscape: Rediseño con barra lateral derecha transparente, controles agrupados (Play circular, Mute, Salir) y botones sincronizados.
-- Centrado Matemático y Video 16:9: Implementación de lógica de "Fill-to-Crop" centrada, eliminando bandas negras laterales al ignorar el aspecto físico 20:9 y priorizar el llenado del área útil.
-- Estabilización de Rotación: Eliminación de franjas negras persistentes al alternar entre Portrait y Landscape mediante la desactivación dinámica de `AppBarLayout.Behavior`.
-- Sincronización de Audio: Nuevo botón de Mute (icono de micrófono) añadido tanto en Preview (Portrait) como en Fullscreen, manteniendo el estado sincronizado en todo momento.
-- FPS y Configuración: Corrección del motor de codificación para respetar estrictamente los 25 FPS (u otros seleccionados) reiniciando el preview al iniciar el stream.
-- Audio CD Quality: Mejora a 128kbps, 44.1kHz con filtros activos de Echo Canceler y Noise Suppressor.
-- Cierre Seguro: Liberación inmediata de cámara en `onDestroy` para restaurar funciones del sistema (linterna).
+- Release 1.0.3 (7): tag v1.0.3, commit d70984a03897757b549c5169372454ecd140dcad y GitHub Release publicada.
+- Streaming en segundo plano: RtspServerService usa RtspServerStream/GlStreamInterface con EGL offscreen. El vídeo continúa al ocultar la app o apagar la pantalla; la vista previa (SurfaceView) solo se desacopla y reengancha.
+- Ciclo de vida de cámara/servicio: al salir sin stream o tras STOP STREAM se libera preview, servicio y cámara; onTaskRemoved limpia un servicio ocioso. La notificación del foreground service tiene acción "Stop stream".
+- Autenticación segura: se rechaza iniciar con solo usuario o solo contraseña (aviso Toast + log). Usuario y contraseña no se persisten; se limpian last_user/last_pass legacy y los campos tienen saveEnabled=false.
+- Retrato corregido: prepareVideo usa rotación 90 en vertical y tamaño de encoder coherente (1080x1920 para 1080p), eliminando la banda negra del 44 %. El stream queda bloqueado a la orientación de inicio.
+- HUD y descripción de un solo stream: se eliminaron las etiquetas MAIN/SUB engañosas; cualquier ruta (/stream, /live) sirve el mismo stream. Full description, README y changelog 7 actualizados.
+- Permisos depurados: eliminados WAKE_LOCK, ACCESS_NETWORK_STATE y ACCESS_WIFI_STATE; añadido FOREGROUND_SERVICE_MICROPHONE para audio en segundo plano (foregroundServiceType camera|microphone).
+- Textos y errores en inglés (strings.xml, mensajes de RtspServerService).
+- Verificación local: assembleDebug, lintDebug y assembleRelease con signingConfig eliminado (estilo F-Droid) completados correctamente. APK debug: versionCode 7, versionName 1.0.3.
+- F-Droid: metadata de com.casthor actualizada a 1.0.3 (7) y commit d70984a0 en la rama com.casthor del fork washaka81/fdroiddata (commit f3ba5cccb). Pipeline 3247526446 verde con todos los jobs (fdroid lint, rewritemeta, checkupdates, fdroid build, check apk, etc.).
+- MR !52694: descripción actualizada (streaming en segundo plano, credenciales, changelogs 4-7, pipeline), comentario con el detalle de los 6 fallos publicado y los 8 hilos resolubles resueltos. Estado: open, mergeable, sin conflictos.
+- Documentación: README, AGENTS.md, avances.txt, docs/F-DROID.md y metadata/com.casthor.yml sincronizados con 1.0.3.
 
-LOGROS RECIENTES (Housekeeping 18/05):
-- .gitignore reparado: contenía comandos shell en vez de patrones reales.
-- strings.xml sincronizado: codecs (3→2 items), resolutions (2→4 items) ahora coinciden con el código Java.
-- Layout limpiado: LinearLayout izquierdo vacío (visibility="gone") eliminado de activity_main.xml.
-- AGENTS.md actualizado: referencias .kt→.java, eliminadas referencias a CameraX, MultiDex, NetworkMonitor (inexistentes).
-- build.gradle simplificado: plugin Kotlin y dependencias Kotlin/coroutines eliminados (cero archivos .kt en el proyecto).
-- Stubs con logging: onConnectionStarted, onAuthError, onAuthSuccess ahora registran actividad en el log.
+LOGROS ANTERIORES (resumen):
+- Branding CasThor RTSP, UI edge-to-edge, HUD landscape, audio AAC 44.1kHz/128kbps con echo/noise suppression, FPS configurable, mute sincronizado, cierre seguro de cámara.
+- Gradle wrapper 8.7 con distributionSha256Sum, proyecto 100% Java, R8/proguard corregidos (newline en proguard-rules.pro), permisos Android 14 FGS.
+- Metadata F-Droid: AutoUpdateMode Version, UpdateCheckMode Tags, srclibs RootEncoder@2.7.2 y RTSP-Server@1.4.1, prebuild con mavenLocal, publicación con gradle (gradlew-fdroid) y target JVM 17 sin instalar JDK.
 
 PENDIENTES (TODO):
-- Pruebas Térmicas: Verificar estabilidad tras 30 minutos de transmisión continua a 1080p.
-- Soporte 2K: Validar empíricamente si el hardware del Moto G85 soporta 1440p reales de forma estable en RTSP.
-- Persistencia de FPS: Validación final por usuario.
+- F-Droid: esperar prueba funcional y merge por un maintainer (linsui indicó que hay cola larga de MRs). Mantener el MR actualizado si se publica una versión nueva.
+- Capturas de móvil: añadir imágenes reales a fastlane/metadata/android/en-US/images/phoneScreenshots/ (la carpeta está vacía).
+- No bloqueantes explicados en el MR: srclibs en lugar de submódulos (RootEncoder/RTSP-Server se publican a Maven Local) y reproducible builds sin Binaries/AllowedAPKSigningKeys.
+- Validaciones de hardware pendientes: estabilidad térmica 30 min a 1080p, soporte real 2K/1440p en Moto G85 y persistencia de FPS validada por usuario.
+- Etiqueta waiting-on-response sigue puesta en el MR; solo el maintainer puede retirarla (la cuenta washaka81 no tiene rol en fdroiddata).
 
 NOTAS TÉCNICAS:
-- La eliminación de `Behavior` en el `CoordinatorLayout` es vital para recuperar el espacio que la `Toolbar` reserva tras una rotación.
-- El escalado y desplazamiento (TranslationX/Y) permiten ajustar el "foco" del visor sin comprometer la resolución de salida del stream.
-- El modo `MATCH_PARENT` en el `SurfaceView` junto con el reseteo de `dimensionRatio` permite la inmersión total ignorando el notch.
+- El streaming en segundo plano no depende del SurfaceView: GlStreamInterface dibuja en EGL offscreen y el preview es una salida adicional; stopPreview() en streaming desacopla solo el preview.
+- StreamBase.prepareVideo requiere que preview/stream estén detenidos; para cambiar orientación en preview se descarta y recrea el RtspServerStream.
+- El puerto se fija al construir RtspServer; setPort reconstruye la instancia solo si no hay stream activo.
+- Los campos de credenciales usan saveEnabled=false para no quedar en el estado guardado de la Activity.
+- El lint local reporta warnings menores preexistentes (textos hardcodeados, tamaños 10sp, orientación bloqueada) y avisos de metadata Kotlin de las dependencias; no son errores de build.
+- Detalles operativos de F-Droid, credenciales de glab y comandos de actualización en docs/F-DROID.md.

@@ -1,55 +1,110 @@
 # CasThor RTSP 🦫⚡
 
-**CasThor RTSP 1.0.3 (Security Edition)** is a professional, immersive, edge-to-edge Android RTSP streaming application optimized for modern devices (like the Moto G85). It transforms your Android device into a high-performance RTSP security camera.
+**CasThor RTSP 1.0.3 (Security Edition)** turns an Android phone or tablet into a self-hosted RTSP surveillance camera. It publishes one H.264/H.265 video track and one AAC audio track, with no cloud account, ads, telemetry or vendor services.
+
+## 📌 Estado operativo
+
+- **Release actual:** `1.0.3` (`versionCode 7`), tag `v1.0.3`, commit `d70984a0` — publicado en GitHub y en metadata de F-Droid.
+- **F-Droid:** MR `!52694` abierto, `mergeable`, sin conflictos y con pipeline verde (`3247526446`). Los 8 hilos resolubles están resueltos; pendiente prueba funcional y merge por un maintainer.
+- **Verificación al cierre:** `assembleDebug`, `lintDebug` y `assembleRelease` (con `signingConfig` eliminado como en F-Droid) correctos; jobs de F-Droid `fdroid lint`, `fdroid rewritemeta`, `checkupdates`, `fdroid build` y `check apk` en verde.
+- **Pendientes no bloqueantes:** capturas reales en `fastlane/.../images/phoneScreenshots/`; validación térmica/2K/FPS en hardware; `srclibs` y reproducible builds explicados en el MR.
+
+## 📚 Documentación
+
+- [`docs/F-DROID.md`](docs/F-DROID.md) — estado del MR, historial de revisión y cómo actualizarlo.
+- [`docs/PROTOCOLO-CIERRE-SESION.md`](docs/PROTOCOLO-CIERRE-SESION.md) — protocolo de cierre de sesión del proyecto.
+- [`docs/001-cierre-sesion-2026-12-25.md`](docs/001-cierre-sesion-2026-12-25.md) — acta de cierre de la sesión de release 1.0.3.
+- [`CHANGELOG.md`](CHANGELOG.md) — cambios por versión.
+- [`AGENTS.md`](AGENTS.md) — comandos, arquitectura y reglas para agentes.
+- [`avances.txt`](avances.txt) — resumen operativo en texto plano.
 
 ## 🚀 Features
 
-*   **Security Profile Streaming:** Optimized for surveillance with a GOP (I-Frame interval) of 1 second for fast recovery during packet loss.
-*   **On-Screen Display:** Professional HUD showing the live RTSP URL with real-time IP updates, ready to copy into VLC, OBS Studio or an NVR.
-*   **Background Streaming:** Keeps the RTSP stream running while the app is hidden or the screen is off; the foreground notification includes a Stop stream action.
-*   **Hardware FPS Enforcement:** Guarantees precise frame rates by explicitly restarting the camera sensor during stream initialization.
-*   **True Edge-to-Edge UI:** Immersive landscape mode utilizing `FLAG_LAYOUT_NO_LIMITS` for a seamless experience without black bars.
-*   **Stealth Mode / Dimmer:** One-tap screen brightness reduction (5%) to save battery and reduce visibility during continuous recording.
-*   **High-Quality Audio:** Transmits at 44.1kHz, 128kbps with built-in Echo Cancellation and Noise Suppression (toggled via hardware mute).
-*   **Persistent Configuration:** Remembers your stream settings (Resolution, FPS, Port) across sessions. Credentials are deliberately *not* stored.
-*   **Credential Safety:** RTSP credentials are never written to disk, and `android:allowBackup="false"` blocks plain-text credential extraction via ADB backups.
+* **Background Streaming:** keeps the RTSP stream running when the app is hidden or the screen is off. The foreground notification includes a **Stop stream** action.
+* **Security Profile Streaming:** 1-second GOP for fast recovery after packet loss.
+* **On-Screen Display:** HUD with the live RTSP URL and current IP, ready for VLC, OBS Studio or an NVR. Every request path (for example `/stream` or `/live`) resolves to the same single stream.
+* **Portrait and Landscape:** the stream is encoded as landscape video (for example `1920x1080`) or portrait video (for example `1080x1920`) depending on the device orientation when streaming starts. Orientation is locked while streaming.
+* **True Edge-to-Edge UI:** immersive landscape mode using `FLAG_LAYOUT_NO_LIMITS` without black bars.
+* **Stealth Mode / Dimmer:** one-tap screen brightness reduction (5%) to save battery and reduce visibility during continuous recording.
+* **High-Quality Audio:** 44.1 kHz / 128 kbps AAC with echo cancellation and noise suppression, plus hardware/UI mute control.
+* **Persistent Configuration:** remembers resolution, FPS and port across sessions. Credentials are deliberately **not** stored.
+* **Credential Safety:** RTSP credentials are held in memory only and never written to disk; `android:allowBackup="false"` blocks ADB backup extraction, and credential fields are excluded from Android saved state.
+* **Safe Authentication:** authentication requires both user and password. If only one field is filled, the app refuses to start the stream and shows a warning.
 
-## 🛠️ Build Instructions
+## 📱 Requirements
 
-1.  Clone the repository:
-    ```bash
-    git clone https://github.com/washaka81/CasThor-RTSP.git
-    ```
-2.  Open the project in **Android Studio** (Koala or newer recommended).
-3.  Ensure you have the Android SDK 34 installed.
-4.  Build and run the project on your device:
-    ```bash
-    ./gradlew assembleDebug
-    ```
+* Android 7.0 (API 24) or higher, `targetSdk 34` / `compileSdk 34`
+* Camera with hardware video encoding support and microphone
+* Local network connectivity (WiFi or mobile data)
+* Build environment: JDK 17, Android SDK Platform 34 and Build-Tools 34.0.0, Gradle wrapper 8.7
 
-### Release Signing
-To build the signed release version, ensure you have generated your `casthor.keystore` and placed it in the root directory. Update the `app/build.gradle` file with your specific keystore passwords, then run:
+## 🛠️ Build and Verification
+
 ```bash
+# Debug build
+./gradlew assembleDebug
+
+# Android lint
+./gradlew lintDebug
+
+# Release build with R8 (same signingConfig removal as F-Droid prebuild)
+# In a temporary copy or after removing the signingConfig line:
 ./gradlew assembleRelease
 ```
 
+The project is 100% Java (no Kotlin source files). Dependencies are declared in `app/build.gradle`: AndroidX AppCompat 1.7.0, Material 1.12.0, ConstraintLayout 2.2.0, RootEncoder 2.7.2 and RTSP-Server 1.4.1.
+
+For local builds, point `local.properties` (gitignored) to your SDK:
+
+```properties
+sdk.dir=/path/to/android-sdk
+```
+
+### Release Signing
+
+To build a locally signed release, configure `~/.android/keystore.properties` or the `KEYSTORE_*` environment variables used by `app/build.gradle`. Never commit keystores or passwords.
+
 ## 📡 Usage (VLC / NVR)
 
-Once the app is running and broadcasting, you can connect to the stream using any RTSP-compatible client (like VLC Media Player, OBS Studio, or a hardware NVR).
+1. Install the app and grant camera and microphone permissions.
+2. Choose resolution, FPS, port and optional credentials.
+3. Press **START STREAM** and open the displayed URL in VLC, OBS Studio or an NVR:
 
-*   **RTSP URL:** `rtsp://[user]:[pass]@[ip]:[port]/stream`
+```
+rtsp://[user]:[pass]@[ip]:[port]/stream
+```
 
-Streams are encoded as landscape video (for example 1920x1080) or portrait video (for example 1080x1920) depending on the device orientation when streaming starts. The orientation is locked while the stream is running.
+Example: `rtsp://admin:1234@192.168.1.100:8554/stream`
 
-The server publishes a single video track and a single audio track, and it does not discriminate on the request path, so `/live` is accepted as well and resolves to the same stream.
+If both user and password are empty, the stream is published without authentication. If only one of them is filled, the app refuses to start. When streaming, the foreground notification stays available with **Stop stream**.
 
-*Example:* `rtsp://admin:1234@192.168.1.100:8554/stream`
+## 🛡️ Privacy and Security
 
-## 🛡️ Security Audit
-This project has been audited to prevent plain-text credential extraction via ADB backups (`android:allowBackup="false"`). RTSP credentials are held in memory only and are never persisted to disk; if only one of the user name and password fields is filled, the app refuses to start the stream instead of publishing it unauthenticated.
+* No network traffic other than the RTSP server itself.
+* No ads, analytics, telemetry, Google Play Services, Firebase or third-party tracker libraries.
+* RTSP credentials are never persisted; legacy `last_pass`/`last_user` entries are removed on upgrade.
+* Unused permissions (`WAKE_LOCK`, `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE`) were removed in 1.0.3. The app requests only Internet, camera, microphone, notifications and the foreground-service camera/microphone permissions.
+
+## 📦 F-Droid
+
+The app is submitted for inclusion in F-Droid (application ID `com.casthor`). Current metadata is in `metadata/com.casthor.yml` and released as version `1.0.3` (`versionCode 7`).
+
+* Merge Request: <https://gitlab.com/fdroid/fdroiddata/-/merge_requests/52694>
+* Current pipeline: <https://gitlab.com/washaka81/fdroiddata/-/pipelines/3247526446>
+* Inclusion notes: [`docs/F-DROID.md`](docs/F-DROID.md)
+
+## 📁 Project Structure
+
+* `app/src/main/java/com/casthor/ui/MainActivity.java` — UI, permissions, preview surface lifecycle, auth validation and settings
+* `app/src/main/java/com/casthor/server/RtspServerService.java` — foreground service, `RtspServerStream`/`GlStreamInterface` offscreen streaming, preview attach/detach and notification stop action
+* `app/src/main/java/com/casthor/utils/NetworkUtils.java` — local IP discovery
+* `docs/F-DROID.md` — F-Droid MR status, review history and update instructions
+* `fastlane/metadata/android/en-US/` — store metadata, changelogs and icon
+* `metadata/com.casthor.yml` — F-Droid build metadata copy
 
 ## 💖 Support the development
-[ko-fi.com/washaka81](https://ko-fi.com/washaka81)
+
+<https://ko-fi.com/washaka81>
 
 ---
 *Built with power, designed for security.*
