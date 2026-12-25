@@ -1,11 +1,12 @@
 # Inclusión en F-Droid — CasThor RTSP
 
-Estado de la solicitud de inclusión en F-Droid a 2026-11-20.
+Estado de la solicitud de inclusión en F-Droid a 2026-12-25.
 
 ## Enlaces
 
 - Merge Request: https://gitlab.com/fdroid/fdroiddata/-/merge_requests/52694
-- Pipeline verde: https://gitlab.com/washaka81/fdroiddata/-/pipelines/3091695606
+- Pipeline actual: https://gitlab.com/washaka81/fdroiddata/-/pipelines/3247526446
+- Pipeline anterior verde: https://gitlab.com/washaka81/fdroiddata/-/pipelines/3091695606
 - RFP: https://gitlab.com/fdroid/rfp/-/work_items/4580
 - Fork: https://gitlab.com/washaka81/fdroiddata
 - Rama: `com.casthor` → `master` de `fdroid/fdroiddata`
@@ -14,11 +15,14 @@ Estado de la solicitud de inclusión en F-Droid a 2026-11-20.
 
 - MR **abierto**, sin conflictos y técnicamente `mergeable`.
 - Título: `New app: CasThor RTSP`.
-- Descripción: plantilla oficial de F-Droid completa.
-- Pipeline **verde** en el commit `28b642f9`; pasan todos los jobs,
+- Descripción: plantilla oficial de F-Droid completa y actualizada a 1.0.3.
+- Pipeline **verde** en el commit `f3ba5ccc`; pasan todos los jobs,
   incluidos `fdroid build` y `check apk`:
-  <https://gitlab.com/washaka81/fdroiddata/-/pipelines/3091695606>.
-- Todos los hilos resolubles del MR están cerrados, incluido
+  <https://gitlab.com/washaka81/fdroiddata/-/pipelines/3247526446>.
+- **2026-12-25** — publicada la versión `1.0.3` (`versionCode 7`), que
+  resuelve los 6 hallazgos del hilo de prueba automatizada de GitLab
+  (`discussion 4914d228`). El hilo queda respondido y resuelto.
+- Todos los hilos resolubles del MR están cerrados, incluidos
   «Don't install jdk».
 - **2026-11-20 (09:08 UTC)** — el maintainer **linsui** respondió:
 
@@ -41,8 +45,8 @@ Estado de la solicitud de inclusión en F-Droid a 2026-11-20.
 
 Metadata de la app:
 
-- Versión: `1.0.2` (`versionCode 6`).
-- Commit: `05497acef197fa856fe7d10785d5daac65839dcd`.
+- Versión: `1.0.3` (`versionCode 7`).
+- Commit: `d70984a03897757b549c5169372454ecd140dcad` (tag `v1.0.3`).
 - `AutoUpdateMode: Version`, `UpdateCheckMode: Tags`.
 - `AutoName: CasThor RTSP`.
 - Sin `Summary` ni `Description` duplicados: se usan los de Fastlane en
@@ -74,9 +78,34 @@ Metadata de la app:
    de la distribución; no se usa el JAR del wrapper.
 8. **Sin rutas de JDK en el proyecto**: se eliminó
    `org.gradle.java.home=/usr/lib/jvm/java-17-openjdk` de
-   `gradle.properties` en `main`. El build de F-Droid sigue apuntando a
-   `v1.0.2`, que aún contiene esa línea, por lo que el `prebuild` la
-   comenta; el próximo tag ya no necesitará ese `sed`.
+   `gradle.properties` en `main`. El `prebuild` conserva el `sed` como
+   no-op por compatibilidad con el formato de `rewritemeta`.
+9. **Hallazgos del test automatizado (1.0.3 / 7)**: se atendieron los 6
+   puntos del hilo `4914d228`:
+   - **Credenciales**: si solo se rellena usuario o contraseña, la app
+     rechaza iniciar el stream y avisa; ya no se persiste el usuario (se
+     limpia `last_user` de versiones anteriores) y los campos de
+     credenciales no se guardan en el estado de la actividad.
+   - **Stream en segundo plano**: el servicio usa `RtspServerStream` con
+     salida EGL offscreen; al ocultar la app o apagar la pantalla solo se
+     desacopla la vista previa y el vídeo sigue transmitiendo. La
+     notificación incluye la acción **Stop stream** y el servicio se
+     detiene si no hay stream activo.
+   - **Cámara al salir**: al salir sin stream o tras «STOP STREAM» se
+     libera la vista previa, el servicio y la cámara; se añade
+     `onTaskRemoved`.
+   - **Retrato**: `prepareVideo` se prepara con rotación 90 cuando el
+     dispositivo está en vertical, eliminando la banda negra del 44 %.
+   - **Descripción y HUD**: HUD de un único stream (`RTSP:` y aviso de
+     misma ruta para `/live`); Fastlane y README actualizados; changelog
+     `7.txt`.
+   - **Permisos y textos**: eliminados `WAKE_LOCK`,
+     `ACCESS_NETWORK_STATE` y `ACCESS_WIFI_STATE`; añadido
+     `FOREGROUND_SERVICE_MICROPHONE` para audio en segundo plano;
+     mensajes de error y cadenas traducidos a inglés.
+   - Verificación local: `assembleDebug`, `lintDebug` y
+     `assembleRelease` (con `signingConfig` eliminado como en F-Droid)
+     completados correctamente.
 
 ## Pendientes que puede plantear el revisor
 
@@ -101,8 +130,8 @@ del MR:
 | Pipeline `fdroid build` + `check apk` | ✅ |
 | Sin instalar JDK adicional | ✅ sin toolchain JDK; JDK 21 del buildserver, target 17 |
 | `gradle` en vez de `./gradlew` en los srclibs | ✅ `gradlew-fdroid` con checksum |
-| Metadata válida, última versión, commit completo | ✅ |
-| Fastlane: resumen, descripción, icono 512×512, changelog 6 | ✅ |
+| Metadata válida, última versión, commit completo | ✅ 1.0.3 (7) |
+| Fastlane: resumen, descripción, icono 512×512, changelog 7 | ✅ |
 | Capturas de móvil | ⏳ pendientes en `phoneScreenshots/` |
 | Repos externos como submódulos | ⚠️ `srclibs` justificados por las versiones de Gradle |
 | Reproducible builds | ⚠️ sin APKs de referencia; F-Droid firmaría con su clave |
@@ -161,4 +190,9 @@ glab mr update 52694 -R fdroid/fdroiddata \
 - `c1b1254a` — `gradle` en los srclibs (comentario de linsui) y sin
   referencias a toolchain JDK; `fdroid build` validado.
 - `28b642f9` — conserva el formato de `rewritemeta` del CI (los `sed`
-  largos vuelven a ir divididos); pipeline verde definitiva.
+  largos vuelven a ir divididos); pipeline verde anterior.
+- `d70984a0` — release 1.0.3 (7): correcciones de los 6 hallazgos del
+  test automatizado de GitLab (streaming en segundo plano, cámara,
+  retrato, autenticación, permisos y textos); tag `v1.0.3`.
+- `f3ba5ccc` — metadata de `com.casthor` actualizada a 1.0.3 (7) y
+  commit `d70984a0`; pipeline verde actual.
