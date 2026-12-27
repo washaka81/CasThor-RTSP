@@ -13,6 +13,9 @@ Cambios de build y capturas posteriores a `1.0.3` para atender la revisión de F
 - Políticas F-Droid explícitas y obligatorias en `AGENTS.md` (sección **F-Droid Policies (Mandatory)**) y `docs/F-DROID.md` (sección «Políticas F-Droid explícitas»).
 - Registro en `docs/F-DROID.md` de los mensajes de GitLab al 2026-12-27: retest automático de 1.0.3 (6 hallazgos resueltos, bug nuevo «Stop stream» + Home 3/3), aviso de `linsui`, etiquetas actuales (`New App`, `review-requested`) y estado de pipelines/RFP; acta `docs/004-cierre-sesion-2026-12-27.md`.
 
+### Corregido
+- Foreground service tras «Stop stream» en la notificación: `RtspServerService.startServer()` vuelve a promover el servicio a foreground (`ensureForeground()`) para que la notificación reaparezca y el stream sobreviva a Home aunque el servicio se hubiera detenido con `stopSelf()` mientras la Activity seguía enlazada. Verificado en Moto G85 5G (Android 16); commit `ddcc23b` (local, pendiente de release 1.0.4/publicación).
+
 ### Cambiado
 - Parches de F-Droid aplicados directamente en el repositorio: `mavenLocal()` en `build.gradle`, firma release condicional en `app/build.gradle` (sin keystore genera `app-release-unsigned.apk`) y parches de `RootEncoder`/`RTSP-Server` versionados en `fdroid/patches/`.
 - `metadata/com.casthor.yml`: `prebuild` sin `sed`; solo aplica los parches de `fdroid/patches/` y publica los srclibs en Maven Local. Commit actualizado a `57ac7e5` (incluye build y capturas) manteniendo `1.0.3` (`versionCode 7`).

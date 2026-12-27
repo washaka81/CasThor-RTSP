@@ -77,7 +77,9 @@ metadata, Fastlane o el MR; el detalle operativo está también en
   automático de 1.0.3 (7)** (APK del job `fdroid build`, SHA-256
   `28d6bb85…0aff2`, emulador Android 15 limpio): los 6 puntos del primer
   informe quedan resueltos, pero aparece **un bug nuevo** (ver
-  «Mensajes de GitLab» y «Pendientes»).
+  «Mensajes de GitLab» y «Pendientes»). **Corregido localmente en
+  `ddcc23b` y verificado en Moto G85 5G (Android 16) 3/3**, pendiente de
+  release 1.0.4/8, push, metadata del fork y re-test.
 - Etiquetas actuales del MR: `New App`, `review-requested` (la etiqueta
   `waiting-on-response` ya no está). Hilos resolubles sin resolver: 0.
   Última pipeline: `3248027560`, `success` (9/9 jobs).
@@ -270,14 +272,23 @@ del MR:
 - **Etiqueta `waiting-on-response`**: ya no está puesta en el MR a
   2026-12-27 (etiquetas actuales: `New App`, `review-requested`).
 
-## Pendiente nuevo del retest (2026-12-27, congelado)
+## Bug del retest (2026-12-27): corregido localmente, pendiente publicar
 
-- **Bug «Stop stream» en notificación** — criterio medible: reproducir
-  y corregir que, tras «Stop stream» en la notificación con la app en
-  pantalla, el siguiente START vuelva a arrancar el foreground service
-  (notificación visible de nuevo) y el stream sobreviva a Home ≥2,5 min
-  en 3/3 intentos; después actualizar metadata/commit en el fork y
-  esperar re-test. Estado: **no corregido ni commiteado en esta sesión**.
+- **Bug «Stop stream» en notificación** — **corregido en `ddcc23b`**
+  (`RtspServerService.startServer()` llama a `ensureForeground()`:
+  `startForegroundService`/`startService` + `startForeground` con
+  notificación «CasThor RTSP - Streaming» para re-promover el servicio
+  tras `stopForeground()`/`stopSelf()` de `shutdownService()`).
+  Verificado en Moto G85 5G (`ZN3223PZC8`, Android 16) con el camino del
+  tester: «Stop stream» desde la notificación con la app en pantalla →
+  servicio bound-only sin foreground/`startRequested=false` → START
+  STREAM → notificación reaparece (`isForeground=true`,
+  `startRequested=true`) → Home → servicio foreground y `ffprobe`
+  H.264 1080×1920 + AAC tras ≥2,5 min; 3/3 intentos correctos.
+  **Pendiente**: publicar release `1.0.4` (`versionCode 8`), push a
+  GitHub, actualizar metadata/commit en el fork y mirror, pipeline verde
+  y re-test en el MR; criterio medible: MR con APK nuevo y re-test sin
+  el bug.
 - **H.265 en retrato** — criterio: validar en dispositivo físico con
   encoder hardware si funciona a 1080p/720p; si no, documentar límite.
 - **Crashes del emulador al cerrar stream** — atribuidos al driver
@@ -297,7 +308,7 @@ del MR:
 | Capturas de móvil | ✅ 3 PNG editadas para privacidad en `phoneScreenshots/` |
 | Repos externos como submódulos | ⚠️ `srclibs` justificados por las versiones de Gradle |
 | Reproducible builds | ⚠️ sin APKs de referencia; F-Droid firmaría con su clave |
-| Hallazgos del retest automático | ⚠️ 6/6 resueltos; bug nuevo «Stop stream» + Home (3/3) pendiente |
+| Hallazgos del retest automático | ⚠️ 6/6 resueltos; bug nuevo «Stop stream» + Home corregido localmente (`ddcc23b`, verificado en Moto G85 3/3), pendiente publicar 1.0.4 y re-test |
 
 ## Próximos pasos
 
@@ -307,10 +318,11 @@ del MR:
   MRs de la cola acelera la revisión, según la respuesta de `linsui`.
 - Vigilar las notificaciones del MR por si el maintainer pide algún cambio
   durante la prueba.
-- Atender el bug nuevo reportado por el retest automático del
-  2026-12-27 (`shutdownService()`/`startServer()` y foreground service)
-  antes de esperar el merge; requiere cambio de código, nueva metadata y
-  pipeline verde.
+- Publicar la corrección del bug nuevo del retest del 2026-12-27
+  (`ddcc23b`): release `1.0.4` (`versionCode 8`), changelog Fastlane
+  `8.txt`, tag `v1.0.4`, GitHub release, push a `main`, metadata del
+  fork/mirror apuntando al commit nuevo, pipeline verde y comentario de
+  respuesta en el MR para re-test.
 - Criterio de cierre de la inclusión: MR `!52694` en estado `merged` en
   `fdroid/fdroiddata` y app publicada en el índice de F-Droid; solo puede
   completarlo un maintainer (la rama `master` está protegida).
