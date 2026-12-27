@@ -23,7 +23,7 @@ cambios de build y capturas posteriores a `1.0.3`
 
 ### Cambiado
 - Parches de F-Droid aplicados directamente en el repositorio: `mavenLocal()` en `build.gradle`, firma release condicional en `app/build.gradle` (sin keystore genera `app-release-unsigned.apk`) y parches de `RootEncoder`/`RTSP-Server` versionados en `fdroid/patches/`.
-- `metadata/com.casthor.yml`: `prebuild` sin `sed`; solo aplica los parches de `fdroid/patches/` y publica los srclibs en Maven Local. Commit actualizado a `57ac7e5` (incluye build y capturas) manteniendo `1.0.3` (`versionCode 7`).
+- `metadata/com.casthor.yml`: `prebuild` sin `sed`; solo aplica los parches de `fdroid/patches/` y publica los srclibs en Maven Local. En `1.0.4` (8) la metadata apunta al commit `8fcf856` (release `2c8942d` + docs) en el fork (`7394a9c224`) y el espejo (`576fc45`), con pipeline `3252466204` en `success` (9/9 jobs); sin JDK blobs. Actas `docs/007-cierre-sesion-2026-12-27.md` y `docs/008-cierre-sesion-2026-12-27.md`.
 
 ## [1.0.3] - 2026-12-25
 

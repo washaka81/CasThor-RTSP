@@ -20,6 +20,7 @@
 - [`docs/005-cierre-sesion-2026-12-27.md`](docs/005-cierre-sesion-2026-12-27.md) — acta de la corrección del bug «Stop stream» en la notificación y verificación en dispositivo.
 - [`docs/006-cierre-sesion-2026-12-27.md`](docs/006-cierre-sesion-2026-12-27.md) — acta de la release 1.0.4 (8) y actualización del MR de F-Droid sin JDK blobs.
 - [`docs/007-cierre-sesion-2026-12-27.md`](docs/007-cierre-sesion-2026-12-27.md) — acta de la actualización de metadata del fork a `8fcf856` y pipeline `3252466204` verde.
+- [`docs/008-cierre-sesion-2026-12-27.md`](docs/008-cierre-sesion-2026-12-27.md) — acta de la auditoría final de cierre de sesión (CHANGELOG, verificación y estado limpio).
 - [`CHANGELOG.md`](CHANGELOG.md) — cambios por versión.
 - [`AGENTS.md`](AGENTS.md) — comandos, arquitectura y reglas para agentes.
 - [`avances.txt`](avances.txt) — resumen operativo en texto plano.
