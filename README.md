@@ -5,9 +5,9 @@
 ## 📌 Estado operativo
 
 - **Release actual:** `1.0.3` (`versionCode 7`), tag `v1.0.3`, commit `d70984a0` — publicado en GitHub; la metadata de F-Droid compila el commit `57ac7e5` (parches directos y tres capturas editadas, misma versión 1.0.3/7).
-- **F-Droid:** MR `!52694` abierto, `mergeable`, sin conflictos y con pipeline vigente (`3248027560`) del commit de metadata `0dd3e90` / app `57ac7e5`. Hilo `79902bca` de linsui respondido y resuelto; pendiente prueba funcional y merge por un maintainer.
-- **Verificación al cierre:** capturas reales editadas para privacidad en `fastlane/metadata/android/en-US/images/phoneScreenshots/` (preview desenfocada, IP `192.168.1.50`, usuario `user`); builds previos de la app sin cambios; jobs de F-Droid en pipeline `3248027560` (estado: success).
-- **Pendientes no bloqueantes:** validación térmica/2K/FPS en hardware; `srclibs` y reproducible builds explicados en el MR.
+- **F-Droid:** MR `!52694` abierto, `mergeable`, sin conflictos y con pipeline vigente (`3248027560`, `success`) del commit de metadata `0dd3e90` / app `57ac7e5`; etiquetas `New App`, `review-requested`. Retest automático del 2026-12-27: los 6 hallazgos previos resueltos, pero **bug nuevo pendiente** (tras «Stop stream» en la notificación, el siguiente stream pierde el foreground service al pulsar Home, 3/3). Pendiente corregir/re-testear y esperar prueba funcional y merge por un maintainer.
+- **Verificación al cierre:** `assembleDebug` + `lintDebug` correctos; `assembleRelease` estilo F-Droid (`-Duser.home` aislado sin keystore) correcto → `app-release-unsigned.apk`; capturas reales editadas para privacidad en `phoneScreenshots/`; política F-Droid explícita en `AGENTS.md` y `docs/F-DROID.md`.
+- **Pendientes no bloqueantes:** validación térmica/2K/FPS en hardware; H.265 en retrato y crashes de cierre atribuidos al emulador; `srclibs` y reproducible builds explicados en el MR.
 
 ## 📚 Documentación
 
@@ -16,6 +16,7 @@
 - [`docs/001-cierre-sesion-2026-12-25.md`](docs/001-cierre-sesion-2026-12-25.md) — acta de cierre de la sesión de release 1.0.3.
 - [`docs/002-cierre-sesion-2026-12-25.md`](docs/002-cierre-sesion-2026-12-25.md) — acta de la sesión de parches directos de F-Droid tras el comentario de linsui.
 - [`docs/003-cierre-sesion-2026-12-25.md`](docs/003-cierre-sesion-2026-12-25.md) — acta de la sesión de capturas reales editadas para privacidad y actualización del MR.
+- [`docs/004-cierre-sesion-2026-12-27.md`](docs/004-cierre-sesion-2026-12-27.md) — acta de la sesión de políticas F-Droid explícitas y revisión de mensajes de GitLab (retest con bug nuevo pendiente).
 - [`CHANGELOG.md`](CHANGELOG.md) — cambios por versión.
 - [`AGENTS.md`](AGENTS.md) — comandos, arquitectura y reglas para agentes.
 - [`avances.txt`](avances.txt) — resumen operativo en texto plano.

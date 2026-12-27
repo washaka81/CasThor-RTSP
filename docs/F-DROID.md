@@ -11,9 +11,76 @@ Estado de la solicitud de inclusión en F-Droid a 2026-12-25.
 - Fork: https://gitlab.com/washaka81/fdroiddata
 - Rama: `com.casthor` → `master` de `fdroid/fdroiddata`
 
+## Políticas F-Droid explícitas (obligatorias)
+
+Estas reglas son vinculantes para cualquier cambio en el repositorio, la
+metadata, Fastlane o el MR; el detalle operativo está también en
+`AGENTS.md` (sección **F-Droid Policies (Mandatory)**):
+
+1. **Licencia y fuente**: `GPL-3.0-or-later`; todo artefacto se compila
+   desde fuente en el buildserver de F-Droid. Prohibido commitear APKs,
+   AABs, JARs, blobs nativos o binarios precompilados.
+2. **Dependencias externas**: RootEncoder 2.7.2 y RTSP-Server 1.4.1 son
+   `srclibs`; los parches de build viven versionados en
+   `fdroid/patches/` y se aplican en `prebuild` con `patch -p1` antes de
+   publicarlos en Maven Local. Sin `sed` ni reescritura inline en
+   `prebuild`.
+3. **Buildserver**: no instalar ni descargar JDK. Se usa el JDK 21 del
+   buildserver con `compilerOptions.jvmTarget = JVM_17` y sin
+   `jvmToolchain(17)`. En `prebuild`/srclibs se invoca `gradle`
+   (`gradlew-fdroid`, verifica el SHA-256 del wrapper), no `./gradlew`.
+4. **Metadata**: `metadata/com.casthor.yml` es YAML válido, LF, formato
+   exacto de `fdroid rewritemeta`; hash de commit completo; solo la
+   última versión publicada; sin versiones deshabilitadas; `AutoName`,
+   `AuthorName`, `SourceCode`, `IssueTracker`; `AutoUpdateMode: Version`;
+   `UpdateCheckMode: Tags`; sin `Summary`/`Description`/changelog/imágenes
+   duplicados (vienen de Fastlane upstream). Cada cambio se replica en la
+   rama `com.casthor` del fork y en este repo.
+5. **Fastlane**: descripción corta/larga, icono 512×512, changelogs
+   (`<versionCode>.txt`) y capturas reales de móvil en
+   `images/phoneScreenshots/`. Capturas editadas para privacidad: sin IP
+   real, credenciales, datos personales ni EXIF.
+6. **Descripciones veraces**: Fastlane, README, HUD y código deben
+   coincidir; no anunciar features no implementadas. Permisos mínimos y
+   sin permisos sin uso; sin anuncios, analytics, telemetría, trackers ni
+   dependencias propietarias.
+7. **Firma y secretos**: nunca commitear keystores, `local.properties`,
+   `.env*`, tokens ni contraseñas. La firma release es condicional: sin
+   `~/.android/keystore.properties` ni `KEYSTORE_*`, `assembleRelease`
+   produce `app-release-unsigned.apk`. F-Droid firma sus propios builds.
+8. **Proceso MR**: plantilla `.gitlab/merge_request_templates/Default.md`,
+   título `New app: CasThor RTSP`, una app por MR; fork
+   `washaka81/fdroiddata` rama `com.casthor` público y sin protección,
+   pipeline verde; no rebasar sin conflictos ni tocar `master` protegida
+   de `fdroid/fdroiddata`.
+9. **CI obligatoria**: `fdroid lint`, `fdroid rewritemeta`,
+   `fdroid build`, `check apk`, `check source code`, `checkupdates`,
+   `schema validation`, `tools check scripts` y `git redirect` en verde;
+   todo warning/error se corrige o se explica en la descripción del MR.
+10. **Hallazgos de revisión**: comentarios de maintainers (`linsui`) y
+    tests automáticos (`zengtao227`) son accionables hasta corregirlos y
+    re-testearlos, o documentarlos como pendiente con criterio medible.
+    No declarar comportamiento runtime verificado sin evidencia de
+    dispositivo/emulador o CI.
+11. **Desviaciones aceptadas** (no cambiar sin petición del
+    maintainer): `srclibs` en lugar de submódulos (RootEncoder/RTSP-Server
+    exigen AGP 8.13/Gradle 8.14 frente a AGP 8.5.2/Gradle 8.7 de la app);
+    reproducible builds no habilitado (sin `Binaries`/`AllowedAPKSigningKeys`,
+    firma con clave de F-Droid). Ambas explicadas en el MR.
+12. **Criterio de inclusión**: MR `!52694` en estado `merged` por un
+    maintainer y app publicada en el índice de F-Droid.
+
 ## Estado
 
 - MR **abierto**, sin conflictos y técnicamente `mergeable`.
+- **2026-12-27 (08:12 UTC)** — `zengtao227` publicó el **retest
+  automático de 1.0.3 (7)** (APK del job `fdroid build`, SHA-256
+  `28d6bb85…0aff2`, emulador Android 15 limpio): los 6 puntos del primer
+  informe quedan resueltos, pero aparece **un bug nuevo** (ver
+  «Mensajes de GitLab» y «Pendientes»).
+- Etiquetas actuales del MR: `New App`, `review-requested` (la etiqueta
+  `waiting-on-response` ya no está). Hilos resolubles sin resolver: 0.
+  Última pipeline: `3248027560`, `success` (9/9 jobs).
 - Título: `New app: CasThor RTSP`.
 - Descripción: plantilla oficial de F-Droid completa y actualizada a 1.0.3.
 - **2026-12-25 (19:07 UTC)** — el maintainer **linsui** abrió la
@@ -41,11 +108,53 @@ Estado de la solicitud de inclusión en F-Droid a 2026-12-25.
   > MR. Currently we have lots of MRs waiting for test, so it will take a
   > long time.
 
-- **Pendiente**: prueba funcional por un maintainer y merge. No hay
-  correcciones bloqueantes solicitadas; la revisión técnica se considera
-  terminada.
+- **Pendiente**: corregir y re-testear el bug nuevo del retest
+  automático del 2026-12-27 (ver abajo), y esperar la prueba funcional
+  por un maintainer y el merge.
 - La cuenta `washaka81` no puede fusionar el MR: la rama `master` de
   `fdroid/fdroiddata` está protegida y no tiene rol en el proyecto.
+
+## Mensajes de GitLab (consulta 2026-12-27)
+
+Consultadas las notas del MR `!52694` (`fdroid/fdroiddata`), sus
+discusiones, pipelines y el RFP `fdroid/rfp#4580` con `glab api`:
+
+- **2026-12-27 08:12 UTC — `zengtao227`, retest automático de 1.0.3 (7)**
+  (nota `4581331948`, APK del job `fdroid build` SHA-256
+  `28d6bb85…0aff2`, emulador Android 15 limpio, visor ffmpeg):
+  - **Resueltos los 6 puntos** del primer informe: (1) contraseña sin
+    usuario no arranca y avisa, con ambos campos login incorrecto/sin
+    login → 401; (2) vídeo en segundo plano 3/3 tras Home, 2/2 con
+    pantalla apagada, sigue a los 2,5 min y tras deslizar la app fuera de
+    recientes; (3) cámara liberada y servicio detenido al salir sin
+    stream o con «Stop stream»; (4) retrato 1080×1920 llena el encuadre;
+    (5) descripción de un solo stream y preferencias sin usuario ni
+    contraseña; (6) permisos sin uso eliminados y textos en inglés.
+  - **Bug nuevo (3/3 intentos)**: tras pulsar **Stop stream** en la
+    notificación con la app en pantalla, el siguiente START emite pero
+    la notificación no vuelve; al pulsar Home el stream termina sin
+    aviso. Causa sugerida por el tester: `shutdownService()` llama a
+    `stopForeground()`/`stopSelf()`, la Activity mantiene el servicio
+    solo por binding y `startServer()` no lo arranca de nuevo como
+    foreground; al desligar `onStop()` Android destruye el servicio.
+  - **Información adicional**: H.265 funciona en landscape (1920×1080);
+    en retrato falla en el emulador con «Unsupported video resolution»
+    (1080p y 720p) por el encoder software del emulador; 3 crashes al
+    cerrar un stream, atribuidos al driver gráfico del emulador
+    (`libOpenglCodecCommon`). No probados: otras resoluciones/FPS H.264,
+    orientación en landscape, calidad real de cámara/micrófono, VLC,
+    OBS, NVR, horas de streaming ni dispositivo físico.
+- **2026-12-26 15:54 UTC — `linsui`** (nota `4578689509`): repite que
+  el MR está casi listo, que lo probarán más tarde y que hay una cola
+  larga de MRs; pide mantener el MR actualizado si se publica una versión
+  nueva.
+- **Pipelines**: MR `!52694` → `3248027560` `success` (sha `0dd3e909`);
+  fork `washaka81/fdroiddata` rama `com.casthor` → `3248027560`
+  `success`. No hay pipelines nuevas del 2026-12-27.
+- **Hilos resolubles**: 0 sin resolver. **Etiquetas**: `New App`,
+  `review-requested`.
+- **RFP `#4580`**: sin mensajes nuevos desde 2026-10-16 (solo el aviso
+  de actualización a 1.0.1).
 
 ## Contenido enviado
 
@@ -158,12 +267,23 @@ del MR:
   porque deben publicarse en Maven Local antes de compilar la app.
 - **Reproducible builds**: no habilitado. F-Droid firmaría el APK con su
   clave; no hay `Binaries` ni `AllowedAPKSigningKeys`.
-- **Etiqueta `waiting-on-response`**: sigue puesta al cierre del
-  2026-12-25 pese a estar el MR al día y la pipeline verde; la cuenta
-  `washaka81` no tiene permisos para modificarla y debe retirarla el
-  maintainer. Puede reaparecer si el bot reacciona a una pipeline fallida.
+- **Etiqueta `waiting-on-response`**: ya no está puesta en el MR a
+  2026-12-27 (etiquetas actuales: `New App`, `review-requested`).
 
-## Auditoría de políticas (2026-12-25)
+## Pendiente nuevo del retest (2026-12-27, congelado)
+
+- **Bug «Stop stream» en notificación** — criterio medible: reproducir
+  y corregir que, tras «Stop stream» en la notificación con la app en
+  pantalla, el siguiente START vuelva a arrancar el foreground service
+  (notificación visible de nuevo) y el stream sobreviva a Home ≥2,5 min
+  en 3/3 intentos; después actualizar metadata/commit en el fork y
+  esperar re-test. Estado: **no corregido ni commiteado en esta sesión**.
+- **H.265 en retrato** — criterio: validar en dispositivo físico con
+  encoder hardware si funciona a 1080p/720p; si no, documentar límite.
+- **Crashes del emulador al cerrar stream** — atribuidos al driver
+  gráfico del emulador; validar en dispositivo físico que no ocurren.
+
+## Auditoría de políticas (2026-12-27)
 
 | Punto | Estado |
 |---|---|
@@ -177,6 +297,7 @@ del MR:
 | Capturas de móvil | ✅ 3 PNG editadas para privacidad en `phoneScreenshots/` |
 | Repos externos como submódulos | ⚠️ `srclibs` justificados por las versiones de Gradle |
 | Reproducible builds | ⚠️ sin APKs de referencia; F-Droid firmaría con su clave |
+| Hallazgos del retest automático | ⚠️ 6/6 resueltos; bug nuevo «Stop stream» + Home (3/3) pendiente |
 
 ## Próximos pasos
 
@@ -186,6 +307,10 @@ del MR:
   MRs de la cola acelera la revisión, según la respuesta de `linsui`.
 - Vigilar las notificaciones del MR por si el maintainer pide algún cambio
   durante la prueba.
+- Atender el bug nuevo reportado por el retest automático del
+  2026-12-27 (`shutdownService()`/`startServer()` y foreground service)
+  antes de esperar el merge; requiere cambio de código, nueva metadata y
+  pipeline verde.
 - Criterio de cierre de la inclusión: MR `!52694` en estado `merged` en
   `fdroid/fdroiddata` y app publicada en el índice de F-Droid; solo puede
   completarlo un maintainer (la rama `master` está protegida).

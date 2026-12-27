@@ -10,6 +10,8 @@ Cambios de build y capturas posteriores a `1.0.3` para atender la revisión de F
 
 ### Añadido
 - Tres capturas reales del Moto G85 5G editadas para privacidad en `fastlane/metadata/android/en-US/images/phoneScreenshots/`: `01-stream-rtsp-hud.png`, `02-fullscreen-landscape.png` y `03-auth-validation.png` (preview de cámara desenfocada, IP local sustituida por `192.168.1.50` y usuario `admin` cambiado a `user`); commit `57ac7e5`.
+- Políticas F-Droid explícitas y obligatorias en `AGENTS.md` (sección **F-Droid Policies (Mandatory)**) y `docs/F-DROID.md` (sección «Políticas F-Droid explícitas»).
+- Registro en `docs/F-DROID.md` de los mensajes de GitLab al 2026-12-27: retest automático de 1.0.3 (6 hallazgos resueltos, bug nuevo «Stop stream» + Home 3/3), aviso de `linsui`, etiquetas actuales (`New App`, `review-requested`) y estado de pipelines/RFP; acta `docs/004-cierre-sesion-2026-12-27.md`.
 
 ### Cambiado
 - Parches de F-Droid aplicados directamente en el repositorio: `mavenLocal()` en `build.gradle`, firma release condicional en `app/build.gradle` (sin keystore genera `app-release-unsigned.apk`) y parches de `RootEncoder`/`RTSP-Server` versionados en `fdroid/patches/`.
