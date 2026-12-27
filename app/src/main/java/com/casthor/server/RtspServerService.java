@@ -277,6 +277,11 @@ public class RtspServerService extends Service implements ConnectChecker {
             if (isAudioMuted) microphoneSource.mute();
 
             isRunning = true;
+            // If the notification "Stop stream" action ran while this activity was
+            // still bound, shutdownService() called stopForeground() and stopSelf():
+            // the service survived only through the binding. Re-promote it to a
+            // started foreground service so it and the stream survive onStop().
+            ensureForeground();
             notifyStatus(true);
 
             String ip = NetworkUtils.getIPAddress();
@@ -352,6 +357,16 @@ public class RtspServerService extends Service implements ConnectChecker {
     public void addLogListener(LogListener l) { logListeners.add(l); }
     public void removeLogListener(LogListener l) { logListeners.remove(l); }
     private void notifyStatus(boolean r) { mainHandler.post(() -> { for (LogListener l : logListeners) l.onStatusChanged(r); }); }
+
+    private void ensureForeground() {
+        Intent selfIntent = new Intent(this, RtspServerService.class);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            startForegroundService(selfIntent);
+        } else {
+            startService(selfIntent);
+        }
+        startForeground(NOTIFICATION_ID, createNotification("CasThor RTSP - Streaming"));
+    }
 
     private void shutdownService() {
         boolean wasRunning = isRunning;
