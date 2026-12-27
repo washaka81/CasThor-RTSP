@@ -1,12 +1,12 @@
 # Inclusión en F-Droid — CasThor RTSP
 
-Estado de la solicitud de inclusión en F-Droid a 2026-12-25.
+Estado de la solicitud de inclusión en F-Droid a 2026-12-27.
 
 ## Enlaces
 
 - Merge Request: https://gitlab.com/fdroid/fdroiddata/-/merge_requests/52694
-- Pipeline actual: https://gitlab.com/washaka81/fdroiddata/-/pipelines/3248027560
-- Pipeline anterior verde: https://gitlab.com/washaka81/fdroiddata/-/pipelines/3247952293
+- Pipeline actual: https://gitlab.com/washaka81/fdroiddata/-/pipelines/3252438227
+- Pipeline verde anterior: https://gitlab.com/washaka81/fdroiddata/-/pipelines/3248027560
 - RFP: https://gitlab.com/fdroid/rfp/-/work_items/4580
 - Fork: https://gitlab.com/washaka81/fdroiddata
 - Rama: `com.casthor` → `master` de `fdroid/fdroiddata`
@@ -73,16 +73,30 @@ metadata, Fastlane o el MR; el detalle operativo está también en
 ## Estado
 
 - MR **abierto**, sin conflictos y técnicamente `mergeable`.
+- **2026-12-27** — publicada la release **`1.0.4` (`versionCode 8`)**,
+  commit `2c8942d26d0fb87e795fbb39305264137f13e174`, tag anotado
+  `v1.0.4` y GitHub Release
+  <https://github.com/washaka81/CasThor-RTSP/releases/tag/v1.0.4>; `main`
+  subido a `origin` (`db12595..2c8942d`). Incluye el fix `ddcc23b`
+  (`ensureForeground()`) verificado en Moto G85 5G (Android 16) 3/3 y el
+  changelog Fastlane `8.txt`.
+- **2026-12-27** — `metadata/com.casthor.yml` actualizado a `1.0.4` (8),
+  commit `2c8942d`, sin cambios de formato tras `fdroid rewritemeta`, en
+  el espejo del repo (`e7b156a`) y en la rama `com.casthor` del fork
+  `washaka81/fdroiddata` (`6d4e05b6e`); pipeline `3252438227` en
+  `success` (9/9 jobs, incluidos `fdroid build` y `check apk`).
+  `prebuild` sin JDK ni blobs: solo `patch -p1` y `gradle`
+  (`gradlew-fdroid`) para publicar los srclibs en Maven Local.
+  Comentario de respuesta a `zengtao227` publicado (nota `4582315805`).
 - **2026-12-27 (08:12 UTC)** — `zengtao227` publicó el **retest
   automático de 1.0.3 (7)** (APK del job `fdroid build`, SHA-256
   `28d6bb85…0aff2`, emulador Android 15 limpio): los 6 puntos del primer
   informe quedan resueltos, pero aparece **un bug nuevo** (ver
-  «Mensajes de GitLab» y «Pendientes»). **Corregido localmente en
-  `ddcc23b` y verificado en Moto G85 5G (Android 16) 3/3**, pendiente de
-  release 1.0.4/8, push, metadata del fork y re-test.
+  «Mensajes de GitLab» y «Pendientes»), corregido en `ddcc23b` y
+  publicado en `1.0.4`.
 - Etiquetas actuales del MR: `New App`, `review-requested` (la etiqueta
   `waiting-on-response` ya no está). Hilos resolubles sin resolver: 0.
-  Última pipeline: `3248027560`, `success` (9/9 jobs).
+  Última pipeline: `3252438227`, `success` (9/9 jobs).
 - Título: `New app: CasThor RTSP`.
 - Descripción: plantilla oficial de F-Droid completa y actualizada a 1.0.3.
 - **2026-12-25 (19:07 UTC)** — el maintainer **linsui** abrió la
@@ -110,9 +124,9 @@ metadata, Fastlane o el MR; el detalle operativo está también en
   > MR. Currently we have lots of MRs waiting for test, so it will take a
   > long time.
 
-- **Pendiente**: corregir y re-testear el bug nuevo del retest
-  automático del 2026-12-27 (ver abajo), y esperar la prueba funcional
-  por un maintainer y el merge.
+- **Pendiente**: re-testear el APK `1.0.4` (8) con el fix del bug nuevo
+  del retest automático del 2026-12-27 (ver abajo), y esperar la prueba
+  funcional por un maintainer y el merge.
 - La cuenta `washaka81` no puede fusionar el MR: la rama `master` de
   `fdroid/fdroiddata` está protegida y no tiene rol en el proyecto.
 
@@ -169,10 +183,11 @@ discusiones, pipelines y el RFP `fdroid/rfp#4580` con `glab api`:
 
 Metadata de la app:
 
-- Versión: `1.0.3` (`versionCode 7`).
-- Commit en metadata: `57ac7e50b05d6e50c98eab80325b826c40281ae9`
-  (`main`, incluye los cambios de build y las tres capturas); el tag
-  `v1.0.3` apunta a `d70984a03897757b549c5169372454ecd140dcad`.
+- Versión: `1.0.4` (`versionCode 8`).
+- Commit en metadata: `2c8942d26d0fb87e795fbb39305264137f13e174`
+  (`main`, release 1.0.4 con el fix `ddcc23b`, changelog Fastlane `8.txt`
+  y capturas); el tag anotado `v1.0.4` apunta a
+  `2b86fb298e496a01be56f8c8d079ee4196ceedea`.
 - `AutoUpdateMode: Version`, `UpdateCheckMode: Tags`.
 - `AutoName: CasThor RTSP`.
 - Sin `Summary` ni `Description` duplicados: se usan los de Fastlane en
@@ -258,6 +273,15 @@ Metadata de la app:
     IP local sustituida por `192.168.1.50` en HUD y log, usuario `admin`
     cambiado a `user`; PNG RGB sin EXIF. Metadata del fork actualizada
     al commit `57ac7e5` (`0dd3e909`).
+12. **Release 1.0.4 (8) — fix «Stop stream» del retest**: se corrigió
+    `RtspServerService.startServer()` con `ensureForeground()` para
+    re-promover el foreground service si `shutdownService()` había hecho
+    `stopForeground()`/`stopSelf()` con la Activity aún enlazada. Bump a
+    `versionCode 8`/`versionName 1.0.4`, `MainActivity.APP_VERSION`,
+    changelog Fastlane `8.txt`, tag `v1.0.4` y GitHub Release. Metadata
+    del mirror (`e7b156a`) y del fork (`6d4e05b6e`) apunta al commit
+    `2c8942d`; sin JDK ni blobs añadidos (`prebuild` sigue usando solo
+    `patch -p1` y `gradle`/`gradlew-fdroid`).
 
 ## Pendientes que puede plantear el revisor
 
@@ -272,9 +296,10 @@ del MR:
 - **Etiqueta `waiting-on-response`**: ya no está puesta en el MR a
   2026-12-27 (etiquetas actuales: `New App`, `review-requested`).
 
-## Bug del retest (2026-12-27): corregido localmente, pendiente publicar
+## Bug del retest (2026-12-27): corregido y publicado en 1.0.4
 
-- **Bug «Stop stream» en notificación** — **corregido en `ddcc23b`**
+- **Bug «Stop stream» en notificación** — **corregido en `ddcc23b`** y
+  publicado en **`1.0.4` (`versionCode 8`, commit `2c8942d`)**
   (`RtspServerService.startServer()` llama a `ensureForeground()`:
   `startForegroundService`/`startService` + `startForeground` con
   notificación «CasThor RTSP - Streaming» para re-promover el servicio
@@ -285,10 +310,8 @@ del MR:
   STREAM → notificación reaparece (`isForeground=true`,
   `startRequested=true`) → Home → servicio foreground y `ffprobe`
   H.264 1080×1920 + AAC tras ≥2,5 min; 3/3 intentos correctos.
-  **Pendiente**: publicar release `1.0.4` (`versionCode 8`), push a
-  GitHub, actualizar metadata/commit en el fork y mirror, pipeline verde
-  y re-test en el MR; criterio medible: MR con APK nuevo y re-test sin
-  el bug.
+  **Pendiente**: re-test del APK `1.0.4` en el MR; criterio medible: MR
+  con APK nuevo y re-test sin el bug.
 - **H.265 en retrato** — criterio: validar en dispositivo físico con
   encoder hardware si funciona a 1080p/720p; si no, documentar límite.
 - **Crashes del emulador al cerrar stream** — atribuidos al driver
@@ -299,16 +322,17 @@ del MR:
 | Punto | Estado |
 |---|---|
 | Plantilla del MR y título | ✅ |
-| Pipeline `fdroid build` + `check apk` | ✅ |
+| Pipeline `fdroid build` + `check apk` | ✅ pipeline `3252438227` `success` (9/9 jobs) |
 | Sin instalar JDK adicional | ✅ sin toolchain JDK; JDK 21 del buildserver, target 17 |
 | `gradle` en vez de `./gradlew` en los srclibs | ✅ `gradlew-fdroid` con checksum |
-| Metadata válida, última versión, commit completo | ✅ 1.0.3 (7), commit `57ac7e5` |
+| Metadata válida, última versión, commit completo | ✅ 1.0.4 (8), commit `2c8942d` (`rewritemeta` sin diff) |
 | Prebuild sin `sed`; parches versionados en `fdroid/patches/` | ✅ |
-| Fastlane: resumen, descripción, icono 512×512, changelog 7 | ✅ |
+| Sin JDK blobs ni descargas de JDK | ✅ solo JDK del buildserver, `jvmTarget 17`, `gradle`/`gradlew-fdroid` |
+| Fastlane: resumen, descripción, icono 512×512, changelog 8 | ✅ |
 | Capturas de móvil | ✅ 3 PNG editadas para privacidad en `phoneScreenshots/` |
 | Repos externos como submódulos | ⚠️ `srclibs` justificados por las versiones de Gradle |
 | Reproducible builds | ⚠️ sin APKs de referencia; F-Droid firmaría con su clave |
-| Hallazgos del retest automático | ⚠️ 6/6 resueltos; bug nuevo «Stop stream» + Home corregido localmente (`ddcc23b`, verificado en Moto G85 3/3), pendiente publicar 1.0.4 y re-test |
+| Hallazgos del retest automático | ⚠️ 6/6 resueltos; bug nuevo «Stop stream» + Home corregido en `1.0.4` (`ddcc23b`/`2c8942d`, verificado en Moto G85 3/3), pendiente re-test |
 
 ## Próximos pasos
 
@@ -318,11 +342,9 @@ del MR:
   MRs de la cola acelera la revisión, según la respuesta de `linsui`.
 - Vigilar las notificaciones del MR por si el maintainer pide algún cambio
   durante la prueba.
-- Publicar la corrección del bug nuevo del retest del 2026-12-27
-  (`ddcc23b`): release `1.0.4` (`versionCode 8`), changelog Fastlane
-  `8.txt`, tag `v1.0.4`, GitHub release, push a `main`, metadata del
-  fork/mirror apuntando al commit nuevo, pipeline verde y comentario de
-  respuesta en el MR para re-test.
+- Pipeline `3252438227` en verde (9/9); esperar el re-test del APK
+  `1.0.4` en el MR tras el comentario de respuesta a `zengtao227` (nota
+  `4582315805`); atender cualquier hallazgo.
 - Criterio de cierre de la inclusión: MR `!52694` en estado `merged` en
   `fdroid/fdroiddata` y app publicada en el índice de F-Droid; solo puede
   completarlo un maintainer (la rama `master` está protegida).
@@ -390,3 +412,8 @@ glab mr update 52694 -R fdroid/fdroiddata \
   privacidad` (`main`): PNG en `fastlane/.../phoneScreenshots/`.
 - `0dd3e909` — metadata de `com.casthor` con commit `57ac7e5` y
   capturas en el repo de la app; pipeline `3248027560`.
+- `2c8942d26` — release `1.0.4` (8): fix `ddcc23b`
+  (`ensureForeground()`), `versionCode 8`/`versionName 1.0.4`, changelog
+  Fastlane `8.txt` y GitHub Release `v1.0.4`.
+- `6d4e05b6e` — metadata de `com.casthor` a `1.0.4` (8), commit
+  `2c8942d26d0fb87e795fbb39305264137f13e174`; pipeline `3252438227`.

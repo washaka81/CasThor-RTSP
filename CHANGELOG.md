@@ -5,8 +5,11 @@ y las versiones usan [Semantic Versioning](https://semver.org/).
 
 ## [1.0.4] - 2026-12-27
 
-Release `v1.0.4` (`versionCode 8`): corrige el bug «Stop stream» reportado en el
-retest de F-Droid e incluye los cambios de build y capturas posteriores a `1.0.3`
+Release `v1.0.4` (`versionCode 8`), commit `2c8942d` (tag `v1.0.4`, GitHub
+Release publicada); acta de cierre:
+[`docs/006-cierre-sesion-2026-12-27.md`](docs/006-cierre-sesion-2026-12-27.md).
+Corrige el bug «Stop stream» reportado en el retest de F-Droid e incluye los
+cambios de build y capturas posteriores a `1.0.3`
 (`docs/002-cierre-sesion-2026-12-25.md`, `docs/003-cierre-sesion-2026-12-25.md` y
 `docs/005-cierre-sesion-2026-12-27.md`).
 

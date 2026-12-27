@@ -4,9 +4,9 @@
 
 ## 📌 Estado operativo
 
-- **Release actual:** `1.0.4` (`versionCode 8`), tag `v1.0.4` — corrige el bug «Stop stream» en la notificación; pendiente de publicar metadata del fork y re-test de F-Droid.
-- **F-Droid:** MR `!52694` abierto, `mergeable`, sin conflictos. Retest automático del 2026-12-27 sobre 1.0.3: 6 hallazgos previos resueltos; bug nuevo «Stop stream» corregido en `1.0.4` (`ddcc23b`, verificado en Moto G85 5G Android 16 3/3). Pendiente actualizar metadata/comentario del MR y re-test, además de prueba funcional y merge por un maintainer.
-- **Verificación al cierre:** `assembleDebug` + `lintDebug` correctos; `assembleRelease` estilo F-Droid (`-Duser.home` aislado sin keystore) correcto → `app-release-unsigned.apk`; fix probado en dispositivo real (Stop stream en notificación → START → Home: notificación y servicio foreground persisten, `ffprobe` confirma vídeo H.264 1080×1920 y audio AAC); política F-Droid explícita en `AGENTS.md` y `docs/F-DROID.md`.
+- **Release actual:** `1.0.4` (`versionCode 8`), tag `v1.0.4`, commit `2c8942d` — publicado en GitHub (<https://github.com/washaka81/CasThor-RTSP/releases/tag/v1.0.4>); corrige el bug «Stop stream» en la notificación.
+- **F-Droid:** MR `!52694` abierto, `mergeable`, sin conflictos; metadata del fork (`6d4e05b6e`) y espejo actualizada a `1.0.4` (8), commit `2c8942d`, pipeline `3252438227` en `success` (9/9 jobs). Retest automático del 2026-12-27 sobre 1.0.3: 6 hallazgos previos resueltos; bug nuevo «Stop stream» corregido en `1.0.4` (`ddcc23b`, verificado en Moto G85 5G Android 16 3/3). Comentario de respuesta a `zengtao227` publicado (nota `4582315805`); pendiente re-test del APK 1.0.4, prueba funcional y merge por un maintainer.
+- **Verificación al cierre:** `assembleDebug` + `lintDebug` correctos; `assembleRelease` estilo F-Droid (`-Duser.home` aislado sin keystore) correcto → `app-release-unsigned.apk`; **APK 1.0.4 (8) probado en Moto G85 5G (Android 16)** con el flujo del tester (Stop stream en notificación → START → notificación reaparece → Home ≥2,5 min y pantalla apagada; `ffprobe` H.264 1080×1920 + AAC); política F-Droid explícita en `AGENTS.md` y `docs/F-DROID.md`.
 - **Pendientes no bloqueantes:** validación térmica/2K/FPS en hardware; H.265 en retrato y crashes de cierre atribuidos al emulador; `srclibs` y reproducible builds explicados en el MR.
 
 ## 📚 Documentación
@@ -18,6 +18,7 @@
 - [`docs/003-cierre-sesion-2026-12-25.md`](docs/003-cierre-sesion-2026-12-25.md) — acta de la sesión de capturas reales editadas para privacidad y actualización del MR.
 - [`docs/004-cierre-sesion-2026-12-27.md`](docs/004-cierre-sesion-2026-12-27.md) — acta de la sesión de políticas F-Droid explícitas y revisión de mensajes de GitLab (retest con bug nuevo pendiente).
 - [`docs/005-cierre-sesion-2026-12-27.md`](docs/005-cierre-sesion-2026-12-27.md) — acta de la corrección del bug «Stop stream» en la notificación y verificación en dispositivo.
+- [`docs/006-cierre-sesion-2026-12-27.md`](docs/006-cierre-sesion-2026-12-27.md) — acta de la release 1.0.4 (8) y actualización del MR de F-Droid sin JDK blobs.
 - [`CHANGELOG.md`](CHANGELOG.md) — cambios por versión.
 - [`AGENTS.md`](AGENTS.md) — comandos, arquitectura y reglas para agentes.
 - [`avances.txt`](avances.txt) — resumen operativo en texto plano.
@@ -97,7 +98,7 @@ If both user and password are empty, the stream is published without authenticat
 The app is submitted for inclusion in F-Droid (application ID `com.casthor`). Current metadata is in `metadata/com.casthor.yml` and released as version `1.0.4` (`versionCode 8`).
 
 * Merge Request: <https://gitlab.com/fdroid/fdroiddata/-/merge_requests/52694>
-* Pipeline actual: <https://gitlab.com/washaka81/fdroiddata/-/pipelines/3248027560>
+* Pipeline actual: <https://gitlab.com/washaka81/fdroiddata/-/pipelines/3252438227>
 * Inclusion notes: [`docs/F-DROID.md`](docs/F-DROID.md)
 
 ## 📁 Project Structure
