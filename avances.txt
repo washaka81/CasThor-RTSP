@@ -1,8 +1,12 @@
 PROYECTO: CasThor RTSP
-ESTADO: Release 1.0.4 (8) publicada, metadata del MR F-Droid actualizada al commit 8fcf856 y pipeline 3252466204 en success (9/9 jobs); comentario publicado; pendiente re-test del APK 1.0.4
+ESTADO: Release 1.0.4 (8) publicada; MR F-Droid !52694 fusionado por linsui (squash 350c698b, RFP #4580 Done); retest automatico de 1.0.4 favorable; pendiente publicacion en el indice de F-Droid
 FECHA: 27 de diciembre, 2026
 
 LOGROS (DONE):
+- Inclusion F-Droid fusionada: MR !52694 merged por linsui el 2026-12-27 17:25:34 UTC, squash commit 350c698b0e452a3f0db370c948db569f4cef9d7f en fdroid/fdroiddata master (anade metadata/com.casthor.yml, srclibs/RootEncoder.yml y srclibs/RTSP-Server.yml); RFP #4580 marcado Done a las 17:25:35 UTC. Pendiente publicacion en indice F-Droid (pagina 404, com.casthor ausente de index-v2.json/API al cierre 18:40 UTC).
+- Retest automatico de 1.0.4 (8) favorable (zengtao227, nota 4582840683, APK fdroid build SHA-256 86fa4c5c...d25c, emulador Android 15): bug Stop stream -> START -> Home resuelto (3/3), 2 min 40 s en segundo plano con pantalla apagada 2/2, control normal 2/2, stop en segundo plano -> reabrir -> START -> Home 2/2; sin crashes ni bugs nuevos. H.265 en retrato no probado (sin dispositivo fisico).
+- Metadata F-Droid: linsui aplico sugerencia y elimino la linea WebSite de metadata/com.casthor.yml (duplicaba SourceCode) en commit 311d4f5465577d329839320e3a44b1381b1aa30f; espejo local sincronizado e identico a fdroid/fdroiddata master; sin cambios en Builds/prebuild/srclibs/commit 8fcf856.
+- Cierre de sesion (acta docs/009-cierre-sesion-2026-12-27.md): docs/F-DROID.md, README, CHANGELOG y avances actualizados; verificacion assembleDebug+lintDebug BUILD SUCCESSFUL 11s (44 tareas, 1 ejecutada), assembleRelease estilo F-Droid BUILD SUCCESSFUL 10s (40 tareas, 3 ejecutadas, app-release-unsigned.apk 4.536.270 bytes); git status limpio y push a origin/main.
 - Cierre de sesion auditado (acta docs/008-cierre-sesion-2026-12-27.md): CHANGELOG actualizado con metadata 8fcf856/pipeline 3252466204, README con indice de actas 004-008, verificacion de builds/secretos/git status limpio y pendientes congelados.
 - GitLab metadata actualizada al commit de main 8fcf8569e839120acc4e0a6f301a932942bd3573 (docs/acta sobre release 2c8942d): fork com.casthor 7394a9c22483d4147304372994ae9e6122d3c22a, espejo repo 576fc45; pipeline 3252466204 success 9/9 jobs; descripcion del MR con enlace actualizado.
 - Release 1.0.4 (8) publicada: commit 2c8942d, tag v1.0.4 (anotado, apunta 2b86fb298e496a01be56f8c8d079ee4196ceedea), GitHub Release https://github.com/washaka81/CasThor-RTSP/releases/tag/v1.0.4; main subido db12595..2c8942d.
@@ -44,12 +48,12 @@ LOGROS ANTERIORES (resumen):
 - Metadata F-Droid: AutoUpdateMode Version, UpdateCheckMode Tags, srclibs RootEncoder@2.7.2 y RTSP-Server@1.4.1, prebuild con mavenLocal, publicación con gradle (gradlew-fdroid) y target JVM 17 sin instalar JDK.
 
 PENDIENTES (TODO):
-- F-Droid (2026-12-27): publicar la correccion del bug "Stop stream" (release 1.0.4/8 con changelog Fastlane 8.txt, tag + GitHub release, push main, metadata fork+mirror, pipeline) y responder en el MR para re-test. Correccion local ddcc23b verificada en dispositivo.
-- F-Droid: validar en dispositivo físico H.265 en retrato (emulador falla por encoder software) y confirmar que no hay crashes al cerrar stream (atribuidos al driver gráfico del emulador).
-- F-Droid: esperar prueba funcional y merge por un maintainer (linsui indicó que hay cola larga de MRs). Mantener el MR actualizado si se publica una versión nueva.
-- No bloqueantes explicados en el MR: srclibs en lugar de submódulos (RootEncoder/RTSP-Server se publican a Maven Local) y reproducible builds sin Binaries/AllowedAPKSigningKeys.
-- Validaciones de hardware pendientes: estabilidad térmica 30 min a 1080p, soporte real 2K/1440p en Moto G85 y persistencia de FPS validada por usuario.
-- Etiqueta waiting-on-response sigue puesta en el MR; solo el maintainer puede retirarla (la cuenta washaka81 no tiene rol en fdroiddata).
+- F-Droid: esperar el ciclo de build/publicacion; criterio medible: https://f-droid.org/en/packages/com.casthor/ responde 200 y com.casthor aparece en index-v2.json con versionCode 8 (1.0.4); corregir solo si F-Droid lo pide.
+- F-Droid: validar en dispositivo fisico H.265 en retrato (emulador falla por encoder software) y confirmar que no hay crashes al cerrar stream (atribuidos al driver grafico del emulador).
+- No bloqueantes aceptados en el merge: srclibs en lugar de submodulos (RootEncoder/RTSP-Server se publican a Maven Local) y reproducible builds sin Binaries/AllowedAPKSigningKeys.
+- Validaciones de hardware pendientes: estabilidad termica 30 min a 1080p, soporte real 2K/1440p en Moto G85 y persistencia de FPS validada por usuario.
+- No abrir una version nueva hasta que exista un cambio de codigo o peticion concreta del maintainer; mantener metadata/com.casthor.yml identica a fdroid/fdroiddata master.
+- Hilo resoluble sin resolver del retest (discusion 9e1870d4, con Thanks! de linsui y retest favorable de 1.0.4): sin accion pendiente.
 
 NOTAS TÉCNICAS:
 - Capturas editadas con PIL: preview de cámara con GaussianBlur(38) e inpainting previo de zonas UI, HUD reconstruido con overlay #99000000 al 40% y fuente Roboto del dispositivo, IP 192.168.1.23 -> 192.168.1.50 en HUD/log, usuario admin -> user con cursor naranja; PNG RGB sin EXIF (272K/421K/272K).

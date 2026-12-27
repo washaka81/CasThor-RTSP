@@ -1,13 +1,16 @@
 # Inclusión en F-Droid — CasThor RTSP
 
-Estado de la solicitud de inclusión en F-Droid a 2026-12-27.
+Estado de la solicitud de inclusión en F-Droid a 2026-12-27: MR `!52694`
+**fusionado** por `linsui` (`merged`), squash commit `350c698b`; pendiente
+la publicación en el índice de F-Droid.
 
 ## Enlaces
 
-- Merge Request: https://gitlab.com/fdroid/fdroiddata/-/merge_requests/52694
-- Pipeline actual: https://gitlab.com/washaka81/fdroiddata/-/pipelines/3252466204
-- Pipeline verde anterior: https://gitlab.com/washaka81/fdroiddata/-/pipelines/3252438227
-- RFP: https://gitlab.com/fdroid/rfp/-/work_items/4580
+- Merge Request: https://gitlab.com/fdroid/fdroiddata/-/merge_requests/52694 (merged)
+- Merge commit: https://gitlab.com/fdroid/fdroiddata/-/commit/350c698b0e452a3f0db370c948db569f4cef9d7f
+- Pipeline verde previa al merge: https://gitlab.com/washaka81/fdroiddata/-/pipelines/3252466204
+- Pipeline del merge (cancelada al fusionar): https://gitlab.com/fdroid/fdroiddata/-/pipelines/3252794548
+- RFP: https://gitlab.com/fdroid/rfp/-/work_items/4580 (Done)
 - Fork: https://gitlab.com/washaka81/fdroiddata
 - Rama: `com.casthor` → `master` de `fdroid/fdroiddata`
 
@@ -72,7 +75,43 @@ metadata, Fastlane o el MR; el detalle operativo está también en
 
 ## Estado
 
-- MR **abierto**, sin conflictos y técnicamente `mergeable`.
+- MR **fusionado (`merged`)** por `linsui` el **2026-12-27 17:25:34 UTC**;
+  squash commit `350c698b0e452a3f0db370c948db569f4cef9d7f` («New app:
+  CasThor RTSP») en `fdroid/fdroiddata` `master`, que añade
+  `metadata/com.casthor.yml`, `srclibs/RootEncoder.yml` y
+  `srclibs/RTSP-Server.yml`.
+- **2026-12-27 17:15 UTC — retest automático de 1.0.4 (8) favorable**
+  (`zengtao227`, nota `4582840683`, APK del job `fdroid build` SHA-256
+  `86fa4c5c…d25c`, emulador Android 15 limpio, ffmpeg): bug «Stop stream»
+  → START → Home resuelto (3/3); 2 min 40 s en segundo plano con pantalla
+  apagada 2/2; control normal 2/2; stop en segundo plano → reabrir → START
+  → Home 2/2; sin crashes ni bugs nuevos. H.265 en retrato no probado (sin
+  dispositivo físico); login, H.265, landscape y deslizar fuera de
+  recientes no re-testeados; cámara/micrófono reales, VLC, OBS, NVR, horas
+  de streaming y dispositivo físico no probados.
+- **2026-12-27 17:25 UTC — sugerencia de `linsui` aplicada**: eliminó la
+  línea `WebSite: https://github.com/washaka81/CasThor-RTSP` de
+  `metadata/com.casthor.yml` (duplicaba `SourceCode`), commit
+  `311d4f5465577d329839320e3a44b1381b1aa30f` («Apply 1 suggestion(s) to 1
+  file(s)») en la rama del fork; espejo local sincronizado. Sin cambios en
+  `Builds`, `prebuild`, srclibs ni commit de la app (`8fcf856`).
+- **2026-12-27 17:25:35 UTC — RFP `#4580`** marcado **Done** por `linsui`.
+- **Publicación en el índice F-Droid: pendiente** al cierre (consulta
+  2026-12-27 18:40 UTC): `https://f-droid.org/en/packages/com.casthor/`
+  responde HTTP 404, `com.casthor` no está en `index-v2.json` ni en
+  `api/v1/packages/com.casthor`; falta el ciclo de build/publicación de
+  F-Droid.
+- **Pipelines**: última verde previa al merge `3252466204` `success` (9/9
+  jobs, sha `7394a9c2`, metadata previa al ajuste de `WebSite`); pipeline
+  del commit `311d4f54` (`3252793807`) `canceled` con 9/9 jobs cancelados
+  al fusionar; pipeline de `master` para el squash commit (`3252794548`)
+  `canceled`; ninguna `failed`.
+- **Hilo resoluble sin resolver**: 1 (retest `9e1870d4…`, con el «Thanks!»
+  de `linsui` y el retest favorable de 1.0.4); sin acción pendiente.
+- Etiquetas actuales del MR: `New App`, `review-requested` (MR ya
+  fusionado).
+- Título: `New app: CasThor RTSP`.
+- Descripción: plantilla oficial de F-Droid completa y actualizada a 1.0.3.
 - **2026-12-27** — publicada la release **`1.0.4` (`versionCode 8`)**,
   commit `2c8942d26d0fb87e795fbb39305264137f13e174`, tag anotado
   `v1.0.4` y GitHub Release
@@ -98,11 +137,6 @@ metadata, Fastlane o el MR; el detalle operativo está también en
   informe quedan resueltos, pero aparece **un bug nuevo** (ver
   «Mensajes de GitLab» y «Pendientes»), corregido en `ddcc23b` y
   publicado en `1.0.4`.
-- Etiquetas actuales del MR: `New App`, `review-requested` (la etiqueta
-  `waiting-on-response` ya no está). Hilos resolubles sin resolver: 0.
-  Última pipeline: `3252438227`, `success` (9/9 jobs).
-- Título: `New app: CasThor RTSP`.
-- Descripción: plantilla oficial de F-Droid completa y actualizada a 1.0.3.
 - **2026-12-25 (19:07 UTC)** — el maintainer **linsui** abrió la
   discusión `79902bca` sobre `metadata/com.casthor.yml`:
   «Can you put these patches in your repo directly?». Se movieron los
@@ -128,17 +162,44 @@ metadata, Fastlane o el MR; el detalle operativo está también en
   > MR. Currently we have lots of MRs waiting for test, so it will take a
   > long time.
 
-- **Pendiente**: re-testear el APK `1.0.4` (8) con el fix del bug nuevo
-  del retest automático del 2026-12-27 (ver abajo), y esperar la prueba
-  funcional por un maintainer y el merge.
-- La cuenta `washaka81` no puede fusionar el MR: la rama `master` de
-  `fdroid/fdroiddata` está protegida y no tiene rol en el proyecto.
-
 ## Mensajes de GitLab (consulta 2026-12-27)
 
 Consultadas las notas del MR `!52694` (`fdroid/fdroiddata`), sus
 discusiones, pipelines y el RFP `fdroid/rfp#4580` con `glab api`:
 
+- **2026-12-27 17:15 UTC — `zengtao227`, retest automático de 1.0.4 (8)**
+  (nota `4582840683`, APK del job `fdroid build` SHA-256
+  `86fa4c5c…d25c`, emulador Android 15 limpio, visor ffmpeg):
+  - **Bug «Stop stream» → START → Home resuelto**: vídeo y audio en 3/3
+    intentos; 2 min 40 s en segundo plano con pantalla apagada (revisado
+    cada 30 s) en 2/2 runs, también tras reabrir la app; control normal
+    2/2; «Stop stream» en segundo plano → reabrir → START → Home 2/2.
+  - Tras el stop el servicio no estaba iniciado y la notificación había
+    desaparecido; tras el nuevo START, `dumpsys` mostró
+    `isForeground=true` y `startRequested=true`, y la notificación volvió.
+    «Stop stream» seguido de Home sin nuevo START detuvo el servicio.
+  - **Sin crashes y sin bugs nuevos** esta ronda. En la anterior hubo 3
+    crashes en el driver gráfico del emulador.
+  - **Información adicional**: en una ejecución larga un segundo emulador
+    sobrecargó la máquina y solo llegó audio; al apagarlo no volvió a
+    ocurrir (atribuido a la máquina). H.265 en retrato no probado (sin
+    dispositivo físico). No re-testeados: login, H.265, landscape y
+    deslizar fuera de recientes. No probados: cámara/micrófono reales,
+    VLC, OBS, NVR, horas de streaming ni dispositivo físico.
+- **2026-12-27 17:25 UTC — `linsui` aplicó una sugerencia** en
+  `metadata/com.casthor.yml` (nota `4582870989`, resuelta): eliminó
+  `WebSite: https://github.com/washaka81/CasThor-RTSP` (línea 6);
+  commit `311d4f5465577d329839320e3a44b1381b1aa30f` («Apply 1
+  suggestion(s) to 1 file(s)»), empujado a la rama del fork.
+- **2026-12-27 14:35 UTC — `linsui`** respondió «Thanks!» (nota
+  `4582364174`) al comentario de `washaka81` sobre el fix de 1.0.4.
+- **2026-12-27 17:25:34 UTC — `linsui` fusionó el MR `!52694`**: squash
+  commit `350c698b0e452a3f0db370c948db569f4cef9d7f` en `fdroid/fdroiddata`
+  `master`; añade `metadata/com.casthor.yml`, `srclibs/RootEncoder.yml` y
+  `srclibs/RTSP-Server.yml`.
+- **2026-12-27 17:25:35 UTC — RFP `#4580`**: `linsui` cambió el estado a
+  **Done** (nota de sistema); sin mensajes nuevos desde 2026-10-16 (solo
+  el aviso de actualización a 1.0.1).
 - **2026-12-27 08:12 UTC — `zengtao227`, retest automático de 1.0.3 (7)**
   (nota `4581331948`, APK del job `fdroid build` SHA-256
   `28d6bb85…0aff2`, emulador Android 15 limpio, visor ffmpeg):
@@ -168,13 +229,14 @@ discusiones, pipelines y el RFP `fdroid/rfp#4580` con `glab api`:
   el MR está casi listo, que lo probarán más tarde y que hay una cola
   larga de MRs; pide mantener el MR actualizado si se publica una versión
   nueva.
-- **Pipelines**: MR `!52694` → `3248027560` `success` (sha `0dd3e909`);
-  fork `washaka81/fdroiddata` rama `com.casthor` → `3248027560`
-  `success`. No hay pipelines nuevas del 2026-12-27.
-- **Hilos resolubles**: 0 sin resolver. **Etiquetas**: `New App`,
-  `review-requested`.
-- **RFP `#4580`**: sin mensajes nuevos desde 2026-10-16 (solo el aviso
-  de actualización a 1.0.1).
+- **Pipelines**: `3252466204` `success` (9/9 jobs, sha `7394a9c2`,
+  última verde previa al merge); `3252793807` `canceled` (9/9 jobs
+  cancelados, commit `311d4f54`, rama del MR) al fusionar;
+  `3252794548` `canceled` (pipeline de `master` para el squash commit).
+  Ninguna `failed`.
+- **Hilos resolubles**: 1 sin resolver (discusión `9e1870d4…` del retest,
+  con el «Thanks!» de `linsui` y el retest favorable de 1.0.4); sin
+  acción pendiente. **Etiquetas**: `New App`, `review-requested`.
 
 ## Contenido enviado
 
@@ -194,6 +256,9 @@ Metadata de la app:
   `v1.0.4` apunta a `2b86fb298e496a01be56f8c8d079ee4196ceedea`.
 - `AutoUpdateMode: Version`, `UpdateCheckMode: Tags`.
 - `AutoName: CasThor RTSP`.
+- Sin `WebSite` (eliminada por sugerencia de `linsui` antes del merge;
+  duplicaba `SourceCode`); espejo local idéntico a `fdroid/fdroiddata`
+  `master`.
 - Sin `Summary` ni `Description` duplicados: se usan los de Fastlane en
   `fastlane/metadata/android/en-US/`.
 - `prebuild` sin `sed`: aplica `fdroid/patches/rootencoder.patch` y
@@ -286,11 +351,17 @@ Metadata de la app:
     del mirror (`e7b156a`) y del fork (`6d4e05b6e`) apunta al commit
     `2c8942d`; sin JDK ni blobs añadidos (`prebuild` sigue usando solo
     `patch -p1` y `gradle`/`gradlew-fdroid`).
+13. **Ajuste final y merge (27/12/2026)**: `linsui` eliminó la línea
+    `WebSite` de `metadata/com.casthor.yml` (commit `311d4f54` en la rama
+    del fork); el retest automático de 1.0.4 (8) fue favorable (bug
+    «Stop stream» + Home resuelto, sin bugs nuevos); el MR `!52694` se
+    fusionó como squash commit `350c698b` con metadata y srclibs, y el
+    RFP `#4580` pasó a Done. Espejo local sincronizado y documentación
+    actualizada (acta `009`).
 
 ## Pendientes que puede plantear el revisor
 
-No bloquean la pipeline actual, pero están explicados en la descripción
-del MR:
+Quedaron explicados en la descripción del MR y no bloquearon el merge:
 
 - **Submódulos**: la plantilla pide repos externos como submódulos en
   lugar de `srclibs`. `RootEncoder` y `RTSP-Server` siguen como `srclibs`
@@ -314,8 +385,9 @@ del MR:
   STREAM → notificación reaparece (`isForeground=true`,
   `startRequested=true`) → Home → servicio foreground y `ffprobe`
   H.264 1080×1920 + AAC tras ≥2,5 min; 3/3 intentos correctos.
-  **Pendiente**: re-test del APK `1.0.4` en el MR; criterio medible: MR
-  con APK nuevo y re-test sin el bug.
+  **Re-test resuelto**: retest automático de 1.0.4 (8) del 2026-12-27
+  17:15 UTC favorable (3/3, 2/2, 2/2 y 2/2; sin bugs nuevos ni crashes);
+  ver «Mensajes de GitLab».
 - **H.265 en retrato** — criterio: validar en dispositivo físico con
   encoder hardware si funciona a 1080p/720p; si no, documentar límite.
 - **Crashes del emulador al cerrar stream** — atribuidos al driver
@@ -326,38 +398,43 @@ del MR:
 | Punto | Estado |
 |---|---|
 | Plantilla del MR y título | ✅ |
-| Pipeline `fdroid build` + `check apk` | ✅ pipeline `3252466204` `success` (9/9 jobs) |
+| Pipeline `fdroid build` + `check apk` | ✅ pipeline `3252466204` `success` (9/9 jobs, previa al merge); pipelines del merge `canceled`, ninguna `failed` |
 | Sin instalar JDK adicional | ✅ sin toolchain JDK; JDK 21 del buildserver, target 17 |
 | `gradle` en vez de `./gradlew` en los srclibs | ✅ `gradlew-fdroid` con checksum |
-| Metadata válida, última versión, commit completo | ✅ 1.0.4 (8), commit `8fcf856` (`rewritemeta` sin diff) |
+| Metadata válida, última versión, commit completo | ✅ 1.0.4 (8), commit `8fcf856`; `WebSite` eliminada por `linsui` (`311d4f54`); espejo idéntico a `master` |
 | Prebuild sin `sed`; parches versionados en `fdroid/patches/` | ✅ |
 | Sin JDK blobs ni descargas de JDK | ✅ solo JDK del buildserver, `jvmTarget 17`, `gradle`/`gradlew-fdroid` |
 | Fastlane: resumen, descripción, icono 512×512, changelog 8 | ✅ |
 | Capturas de móvil | ✅ 3 PNG editadas para privacidad en `phoneScreenshots/` |
-| Repos externos como submódulos | ⚠️ `srclibs` justificados por las versiones de Gradle |
-| Reproducible builds | ⚠️ sin APKs de referencia; F-Droid firmaría con su clave |
-| Hallazgos del retest automático | ⚠️ 6/6 resueltos; bug nuevo «Stop stream» + Home corregido en `1.0.4` (`ddcc23b`/`2c8942d`, verificado en Moto G85 3/3), pendiente re-test |
+| Repos externos como submódulos | ⚠️ `srclibs` justificados por las versiones de Gradle; aceptado en el merge |
+| Reproducible builds | ⚠️ sin APKs de referencia; F-Droid firmaría con su clave; aceptado en el merge |
+| Hallazgos del retest automático | ✅ 6/6 resueltos; bug «Stop stream» + Home corregido en 1.0.4 (`ddcc23b`/`2c8942d`) y re-test de 1.0.4 favorable (2026-12-27 17:15 UTC, sin bugs nuevos ni crashes) |
+| MR `!52694` fusionado | ✅ `merged` por `linsui` el 2026-12-27 17:25:34 UTC; squash commit `350c698b`; añade metadata y srclibs |
+| RFP `#4580` | ✅ `Done` por `linsui` el 2026-12-27 17:25:35 UTC |
+| Publicación en el índice F-Droid | ⏳ pendiente del ciclo de build/publicación; página HTTP 404 y `com.casthor` ausente de `index-v2.json`/API al cierre (18:40 UTC) |
 
 ## Próximos pasos
 
-- Mantener el MR actualizado si se publica una versión nueva; no hace falta
-  un bump de versión solo para la revisión.
-- La revisión queda en la cola de pruebas de F-Droid. Ayudar a probar otros
-  MRs de la cola acelera la revisión, según la respuesta de `linsui`.
-- Vigilar las notificaciones del MR por si el maintainer pide algún cambio
-  durante la prueba.
-- Pipeline `3252466204` en verde (9/9, commit de metadata `8fcf856`);
-  esperar el re-test del APK `1.0.4` en el MR tras el comentario de
-  respuesta a `zengtao227` (nota `4582315805`); atender cualquier
-  hallazgo.
-- Criterio de cierre de la inclusión: MR `!52694` en estado `merged` en
-  `fdroid/fdroiddata` y app publicada en el índice de F-Droid; solo puede
-  completarlo un maintainer (la rama `master` está protegida).
-- No abrir una versión nueva (bump en `app/build.gradle`, tag, release,
+- **Inclusión F-Droid**: esperar el ciclo de build/publicación; criterio
+  medible: `https://f-droid.org/en/packages/com.casthor/` responde 200 y
+  `com.casthor` aparece en `index-v2.json` con `versionCode 8` (1.0.4). Si
+  el build falla, corregir metadata/código solo según lo que pida F-Droid.
+- **No abrir una versión nueva** (bump en `app/build.gradle`, tag, release,
   metadata y pipeline) hasta que exista un cambio de código o una petición
   concreta del maintainer.
+- **Mantener el espejo** `metadata/com.casthor.yml` idéntico a
+  `fdroid/fdroiddata` `master`; ya sincronizado tras eliminar `WebSite`.
+- **Validaciones de hardware pendientes**: H.265 en retrato en dispositivo
+  físico; crashes de cierre en dispositivo físico; térmica 30 min a 1080p,
+  estabilidad 2K/1440p y persistencia de FPS en Moto G85.
+- **Historial**: el MR ya está fusionado; conservar la rama `com.casthor`
+  del fork y este documento como registro. No modificar `master` de
+  `fdroid/fdroiddata` sin petición de un maintainer.
 
-## Cómo actualizar el MR
+## Cómo actualizar el MR (referencia histórica)
+
+El MR `!52694` ya está fusionado; estos comandos quedan como referencia si
+F-Droid solicita seguimiento en un MR nuevo:
 
 ```bash
 git clone --branch com.casthor https://gitlab.com/washaka81/fdroiddata.git
@@ -425,3 +502,10 @@ glab mr update 52694 -R fdroid/fdroiddata \
 - `7394a9c224` — metadata de `com.casthor` al commit de `main`
   `8fcf8569e839120acc4e0a6f301a932942bd3573`; pipeline `3252466204`
   `success`.
+- `311d4f546` — «Apply 1 suggestion(s) to 1 file(s)» (`linsui`, 17:25
+  UTC): elimina la línea `WebSite` de `metadata/com.casthor.yml`; cabeza
+  de la rama `com.casthor` del fork antes del merge.
+- `350c698b0` — «New app: CasThor RTSP» (squash merge de `linsui` en
+  `fdroid/fdroiddata` `master`, 17:25:34 UTC): añade
+  `metadata/com.casthor.yml`, `srclibs/RootEncoder.yml` y
+  `srclibs/RTSP-Server.yml`.

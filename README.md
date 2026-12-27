@@ -5,9 +5,9 @@
 ## 📌 Estado operativo
 
 - **Release actual:** `1.0.4` (`versionCode 8`), tag `v1.0.4`, commit `2c8942d` — publicado en GitHub (<https://github.com/washaka81/CasThor-RTSP/releases/tag/v1.0.4>); corrige el bug «Stop stream» en la notificación.
-- **F-Droid:** MR `!52694` abierto, `mergeable`, sin conflictos; metadata del fork (`7394a9c224`) y espejo actualizada a `1.0.4` (8), commit `8fcf856` (release `2c8942d` + docs), pipeline `3252466204` en `success` (9/9 jobs). Retest automático del 2026-12-27 sobre 1.0.3: 6 hallazgos previos resueltos; bug nuevo «Stop stream» corregido en `1.0.4` (`ddcc23b`, verificado en Moto G85 5G Android 16 3/3). Comentario de respuesta a `zengtao227` publicado (nota `4582315805`); pendiente re-test del APK 1.0.4, prueba funcional y merge por un maintainer.
-- **Verificación al cierre:** `assembleDebug` + `lintDebug` correctos; `assembleRelease` estilo F-Droid (`-Duser.home` aislado sin keystore) correcto → `app-release-unsigned.apk`; **APK 1.0.4 (8) probado en Moto G85 5G (Android 16)** con el flujo del tester (Stop stream en notificación → START → notificación reaparece → Home ≥2,5 min y pantalla apagada; `ffprobe` H.264 1080×1920 + AAC); política F-Droid explícita en `AGENTS.md` y `docs/F-DROID.md`.
-- **Pendientes no bloqueantes:** validación térmica/2K/FPS en hardware; H.265 en retrato y crashes de cierre atribuidos al emulador; `srclibs` y reproducible builds explicados en el MR.
+- **F-Droid:** MR `!52694` **fusionado** (`merged`) por `linsui` el 2026-12-27 17:25:34 UTC; squash commit `350c698b` en `fdroid/fdroiddata` `master` (añade metadata y srclibs), RFP `#4580` en `Done`. Retest automático de 1.0.4 (8) favorable (`zengtao227`, nota `4582840683`): bug «Stop stream» + Home resuelto, sin bugs nuevos ni crashes. Metadata espejo sincronizada con `master` (sin `WebSite`); última pipeline verde previa al merge `3252466204` `success` (9/9 jobs). **Pendiente:** publicación en el índice de F-Droid (página HTTP 404 y `com.casthor` aún ausente de `index-v2.json` al cierre).
+- **Verificación al cierre (acta 009):** `assembleDebug` + `lintDebug` correctos (`BUILD SUCCESSFUL in 11s`, 44 tareas, 1 ejecutada); `assembleRelease` estilo F-Droid (`-Duser.home` aislado sin keystore) correcto (`BUILD SUCCESSFUL in 10s`, 40 tareas, 3 ejecutadas) → `app-release-unsigned.apk` 4.536.270 bytes; metadata local idéntica a `fdroid/fdroiddata` `master`; sin secretos en el diff. **APK 1.0.4 (8) probado en Moto G85 5G (Android 16)** con el flujo del tester (Stop stream en notificación → START → notificación reaparece → Home ≥2,5 min y pantalla apagada; `ffprobe` H.264 1080×1920 + AAC); política F-Droid explícita en `AGENTS.md` y `docs/F-DROID.md`.
+- **Pendientes no bloqueantes:** publicación en el índice de F-Droid (ciclo de build); validación térmica/2K/FPS en hardware; H.265 en retrato y crashes de cierre atribuidos al emulador; `srclibs` y reproducible builds explicados y aceptados en el merge.
 
 ## 📚 Documentación
 
@@ -21,6 +21,7 @@
 - [`docs/006-cierre-sesion-2026-12-27.md`](docs/006-cierre-sesion-2026-12-27.md) — acta de la release 1.0.4 (8) y actualización del MR de F-Droid sin JDK blobs.
 - [`docs/007-cierre-sesion-2026-12-27.md`](docs/007-cierre-sesion-2026-12-27.md) — acta de la actualización de metadata del fork a `8fcf856` y pipeline `3252466204` verde.
 - [`docs/008-cierre-sesion-2026-12-27.md`](docs/008-cierre-sesion-2026-12-27.md) — acta de la auditoría final de cierre de sesión (CHANGELOG, verificación y estado limpio).
+- [`docs/009-cierre-sesion-2026-12-27.md`](docs/009-cierre-sesion-2026-12-27.md) — acta del merge del MR `!52694`, retest favorable de 1.0.4 y sincronización de metadata/documentación.
 - [`CHANGELOG.md`](CHANGELOG.md) — cambios por versión.
 - [`AGENTS.md`](AGENTS.md) — comandos, arquitectura y reglas para agentes.
 - [`avances.txt`](avances.txt) — resumen operativo en texto plano.
@@ -97,10 +98,11 @@ If both user and password are empty, the stream is published without authenticat
 
 ## 📦 F-Droid
 
-The app is submitted for inclusion in F-Droid (application ID `com.casthor`). Current metadata is in `metadata/com.casthor.yml` and released as version `1.0.4` (`versionCode 8`).
+The app was accepted into F-Droid (application ID `com.casthor`): MR `!52694` was merged by `linsui` on 2026-12-27 (squash commit `350c698b`) and RFP `#4580` is `Done`. Publication in the F-Droid index is pending the F-Droid build cycle. Current metadata is in `metadata/com.casthor.yml` (synchronized with `fdroid/fdroiddata` `master`, without `WebSite`) and released as version `1.0.4` (`versionCode 8`).
 
-* Merge Request: <https://gitlab.com/fdroid/fdroiddata/-/merge_requests/52694>
-* Pipeline actual: <https://gitlab.com/washaka81/fdroiddata/-/pipelines/3252466204>
+* Merge Request (merged): <https://gitlab.com/fdroid/fdroiddata/-/merge_requests/52694>
+* Merge commit: <https://gitlab.com/fdroid/fdroiddata/-/commit/350c698b0e452a3f0db370c948db569f4cef9d7f>
+* Last green pipeline before merge: <https://gitlab.com/washaka81/fdroiddata/-/pipelines/3252466204>
 * Inclusion notes: [`docs/F-DROID.md`](docs/F-DROID.md)
 
 ## 📁 Project Structure

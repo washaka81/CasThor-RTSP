@@ -17,6 +17,7 @@ cambios de build y capturas posteriores a `1.0.3`
 - Tres capturas reales del Moto G85 5G editadas para privacidad en `fastlane/metadata/android/en-US/images/phoneScreenshots/`: `01-stream-rtsp-hud.png`, `02-fullscreen-landscape.png` y `03-auth-validation.png` (preview de cámara desenfocada, IP local sustituida por `192.168.1.50` y usuario `admin` cambiado a `user`); commit `57ac7e5`.
 - Políticas F-Droid explícitas y obligatorias en `AGENTS.md` (sección **F-Droid Policies (Mandatory)**) y `docs/F-DROID.md` (sección «Políticas F-Droid explícitas»).
 - Registro en `docs/F-DROID.md` de los mensajes de GitLab al 2026-12-27: retest automático de 1.0.3 (6 hallazgos resueltos, bug nuevo «Stop stream» + Home 3/3), aviso de `linsui`, etiquetas actuales (`New App`, `review-requested`) y estado de pipelines/RFP; acta `docs/004-cierre-sesion-2026-12-27.md`.
+- Inclusión en F-Droid: MR `!52694` fusionado por `linsui` el 2026-12-27 (squash commit `350c698b`; añade `metadata/com.casthor.yml` y `srclibs/RootEncoder.yml`/`srclibs/RTSP-Server.yml`), RFP `#4580` en `Done` y retest automático de 1.0.4 (8) favorable (bug «Stop stream» + Home resuelto, sin bugs nuevos ni crashes); pendiente publicación en el índice de F-Droid. Acta `docs/009-cierre-sesion-2026-12-27.md`.
 
 ### Corregido
 - Foreground service tras «Stop stream» en la notificación: `RtspServerService.startServer()` vuelve a promover el servicio a foreground (`ensureForeground()`) para que la notificación reaparezca y el stream sobreviva a Home aunque el servicio se hubiera detenido con `stopSelf()` mientras la Activity seguía enlazada. Verificado en Moto G85 5G (Android 16); commit `ddcc23b`, incluido en `1.0.4`.
@@ -24,6 +25,7 @@ cambios de build y capturas posteriores a `1.0.3`
 ### Cambiado
 - Parches de F-Droid aplicados directamente en el repositorio: `mavenLocal()` en `build.gradle`, firma release condicional en `app/build.gradle` (sin keystore genera `app-release-unsigned.apk`) y parches de `RootEncoder`/`RTSP-Server` versionados en `fdroid/patches/`.
 - `metadata/com.casthor.yml`: `prebuild` sin `sed`; solo aplica los parches de `fdroid/patches/` y publica los srclibs en Maven Local. En `1.0.4` (8) la metadata apunta al commit `8fcf856` (release `2c8942d` + docs) en el fork (`7394a9c224`) y el espejo (`576fc45`), con pipeline `3252466204` en `success` (9/9 jobs); sin JDK blobs. Actas `docs/007-cierre-sesion-2026-12-27.md` y `docs/008-cierre-sesion-2026-12-27.md`.
+- `metadata/com.casthor.yml`: eliminada la línea `WebSite` para sincronizar el espejo con `fdroid/fdroiddata` `master` tras la sugerencia de `linsui` (commit del fork `311d4f54`); sin cambios en `Builds`, `prebuild`, srclibs ni commit de la app. Acta `docs/009-cierre-sesion-2026-12-27.md`.
 
 ## [1.0.3] - 2026-12-25
 
