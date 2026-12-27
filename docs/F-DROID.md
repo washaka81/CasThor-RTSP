@@ -5,8 +5,8 @@ Estado de la solicitud de inclusión en F-Droid a 2026-12-27.
 ## Enlaces
 
 - Merge Request: https://gitlab.com/fdroid/fdroiddata/-/merge_requests/52694
-- Pipeline actual: https://gitlab.com/washaka81/fdroiddata/-/pipelines/3252438227
-- Pipeline verde anterior: https://gitlab.com/washaka81/fdroiddata/-/pipelines/3248027560
+- Pipeline actual: https://gitlab.com/washaka81/fdroiddata/-/pipelines/3252466204
+- Pipeline verde anterior: https://gitlab.com/washaka81/fdroiddata/-/pipelines/3252438227
 - RFP: https://gitlab.com/fdroid/rfp/-/work_items/4580
 - Fork: https://gitlab.com/washaka81/fdroiddata
 - Rama: `com.casthor` → `master` de `fdroid/fdroiddata`
@@ -85,6 +85,10 @@ metadata, Fastlane o el MR; el detalle operativo está también en
   el espejo del repo (`e7b156a`) y en la rama `com.casthor` del fork
   `washaka81/fdroiddata` (`6d4e05b6e`); pipeline `3252438227` en
   `success` (9/9 jobs, incluidos `fdroid build` y `check apk`).
+  Después el commit de metadata se actualizó al commit de `main`
+  `8fcf8569e839120acc4e0a6f301a932942bd3573` (docs/acta sobre el release
+  `2c8942d`): fork `7394a9c22483d4147304372994ae9e6122d3c22a`, espejo
+  `576fc45`, pipeline `3252466204` `success` (9/9 jobs).
   `prebuild` sin JDK ni blobs: solo `patch -p1` y `gradle`
   (`gradlew-fdroid`) para publicar los srclibs en Maven Local.
   Comentario de respuesta a `zengtao227` publicado (nota `4582315805`).
@@ -184,10 +188,10 @@ discusiones, pipelines y el RFP `fdroid/rfp#4580` con `glab api`:
 Metadata de la app:
 
 - Versión: `1.0.4` (`versionCode 8`).
-- Commit en metadata: `2c8942d26d0fb87e795fbb39305264137f13e174`
-  (`main`, release 1.0.4 con el fix `ddcc23b`, changelog Fastlane `8.txt`
-  y capturas); el tag anotado `v1.0.4` apunta a
-  `2b86fb298e496a01be56f8c8d079ee4196ceedea`.
+- Commit en metadata: `8fcf8569e839120acc4e0a6f301a932942bd3573`
+  (`main`; incluye el release `2c8942d` con el fix `ddcc23b`, changelog
+  Fastlane `8.txt` y capturas, más docs/acta posteriores); el tag anotado
+  `v1.0.4` apunta a `2b86fb298e496a01be56f8c8d079ee4196ceedea`.
 - `AutoUpdateMode: Version`, `UpdateCheckMode: Tags`.
 - `AutoName: CasThor RTSP`.
 - Sin `Summary` ni `Description` duplicados: se usan los de Fastlane en
@@ -322,10 +326,10 @@ del MR:
 | Punto | Estado |
 |---|---|
 | Plantilla del MR y título | ✅ |
-| Pipeline `fdroid build` + `check apk` | ✅ pipeline `3252438227` `success` (9/9 jobs) |
+| Pipeline `fdroid build` + `check apk` | ✅ pipeline `3252466204` `success` (9/9 jobs) |
 | Sin instalar JDK adicional | ✅ sin toolchain JDK; JDK 21 del buildserver, target 17 |
 | `gradle` en vez de `./gradlew` en los srclibs | ✅ `gradlew-fdroid` con checksum |
-| Metadata válida, última versión, commit completo | ✅ 1.0.4 (8), commit `2c8942d` (`rewritemeta` sin diff) |
+| Metadata válida, última versión, commit completo | ✅ 1.0.4 (8), commit `8fcf856` (`rewritemeta` sin diff) |
 | Prebuild sin `sed`; parches versionados en `fdroid/patches/` | ✅ |
 | Sin JDK blobs ni descargas de JDK | ✅ solo JDK del buildserver, `jvmTarget 17`, `gradle`/`gradlew-fdroid` |
 | Fastlane: resumen, descripción, icono 512×512, changelog 8 | ✅ |
@@ -342,9 +346,10 @@ del MR:
   MRs de la cola acelera la revisión, según la respuesta de `linsui`.
 - Vigilar las notificaciones del MR por si el maintainer pide algún cambio
   durante la prueba.
-- Pipeline `3252438227` en verde (9/9); esperar el re-test del APK
-  `1.0.4` en el MR tras el comentario de respuesta a `zengtao227` (nota
-  `4582315805`); atender cualquier hallazgo.
+- Pipeline `3252466204` en verde (9/9, commit de metadata `8fcf856`);
+  esperar el re-test del APK `1.0.4` en el MR tras el comentario de
+  respuesta a `zengtao227` (nota `4582315805`); atender cualquier
+  hallazgo.
 - Criterio de cierre de la inclusión: MR `!52694` en estado `merged` en
   `fdroid/fdroiddata` y app publicada en el índice de F-Droid; solo puede
   completarlo un maintainer (la rama `master` está protegida).
@@ -417,3 +422,6 @@ glab mr update 52694 -R fdroid/fdroiddata \
   Fastlane `8.txt` y GitHub Release `v1.0.4`.
 - `6d4e05b6e` — metadata de `com.casthor` a `1.0.4` (8), commit
   `2c8942d26d0fb87e795fbb39305264137f13e174`; pipeline `3252438227`.
+- `7394a9c224` — metadata de `com.casthor` al commit de `main`
+  `8fcf8569e839120acc4e0a6f301a932942bd3573`; pipeline `3252466204`
+  `success`.
