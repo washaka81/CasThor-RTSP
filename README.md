@@ -1,11 +1,11 @@
 # CasThor RTSP 🦫⚡
 
-**CasThor RTSP 1.0.3 (Security Edition)** turns an Android phone or tablet into a self-hosted RTSP surveillance camera. It publishes one H.264/H.265 video track and one AAC audio track, with no cloud account, ads, telemetry or vendor services.
+**CasThor RTSP 1.0.4 (Security Edition)** turns an Android phone or tablet into a self-hosted RTSP surveillance camera. It publishes one H.264/H.265 video track and one AAC audio track, with no cloud account, ads, telemetry or vendor services.
 
 ## 📌 Estado operativo
 
-- **Release actual:** `1.0.3` (`versionCode 7`), tag `v1.0.3`, commit `d70984a0` — publicado en GitHub; la metadata de F-Droid compila el commit `57ac7e5` (parches directos y tres capturas editadas, misma versión 1.0.3/7).
-- **F-Droid:** MR `!52694` abierto, `mergeable`, sin conflictos y con pipeline vigente (`3248027560`, `success`) del commit de metadata `0dd3e90` / app `57ac7e5`; etiquetas `New App`, `review-requested`. Retest automático del 2026-12-27: los 6 hallazgos previos resueltos; **bug nuevo «Stop stream» corregido localmente** (`ddcc23b`, verificado en Moto G85 5G Android 16) y **pendiente de publicar** (release 1.0.4/8, push, metadata del fork y re-test). Pendiente además prueba funcional y merge por un maintainer.
+- **Release actual:** `1.0.4` (`versionCode 8`), tag `v1.0.4` — corrige el bug «Stop stream» en la notificación; pendiente de publicar metadata del fork y re-test de F-Droid.
+- **F-Droid:** MR `!52694` abierto, `mergeable`, sin conflictos. Retest automático del 2026-12-27 sobre 1.0.3: 6 hallazgos previos resueltos; bug nuevo «Stop stream» corregido en `1.0.4` (`ddcc23b`, verificado en Moto G85 5G Android 16 3/3). Pendiente actualizar metadata/comentario del MR y re-test, además de prueba funcional y merge por un maintainer.
 - **Verificación al cierre:** `assembleDebug` + `lintDebug` correctos; `assembleRelease` estilo F-Droid (`-Duser.home` aislado sin keystore) correcto → `app-release-unsigned.apk`; fix probado en dispositivo real (Stop stream en notificación → START → Home: notificación y servicio foreground persisten, `ffprobe` confirma vídeo H.264 1080×1920 y audio AAC); política F-Droid explícita en `AGENTS.md` y `docs/F-DROID.md`.
 - **Pendientes no bloqueantes:** validación térmica/2K/FPS en hardware; H.265 en retrato y crashes de cierre atribuidos al emulador; `srclibs` y reproducible builds explicados en el MR.
 
@@ -94,7 +94,7 @@ If both user and password are empty, the stream is published without authenticat
 
 ## 📦 F-Droid
 
-The app is submitted for inclusion in F-Droid (application ID `com.casthor`). Current metadata is in `metadata/com.casthor.yml` and released as version `1.0.3` (`versionCode 7`).
+The app is submitted for inclusion in F-Droid (application ID `com.casthor`). Current metadata is in `metadata/com.casthor.yml` and released as version `1.0.4` (`versionCode 8`).
 
 * Merge Request: <https://gitlab.com/fdroid/fdroiddata/-/merge_requests/52694>
 * Pipeline actual: <https://gitlab.com/washaka81/fdroiddata/-/pipelines/3248027560>

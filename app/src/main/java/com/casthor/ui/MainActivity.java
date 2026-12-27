@@ -42,7 +42,7 @@ import com.google.android.material.textfield.TextInputEditText;
 
 public class MainActivity extends AppCompatActivity implements RtspServerService.LogListener, SurfaceHolder.Callback {
 
-    private static final String APP_VERSION = "1.0.3";
+    private static final String APP_VERSION = "1.0.4";
     private static final String KEY_BRIGHTNESS_DIM = "brightness_dim";
 
     private static final int REQ_PERMS_CORE = 1;

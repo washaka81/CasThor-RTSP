@@ -1,8 +1,9 @@
 PROYECTO: CasThor RTSP
-ESTADO: Release 1.0.3 (7) publicada - MR de inclusión en F-Droid abierto, mergeable y con pipeline verde; bug nuevo del retest 2026-12-27 corregido localmente (ddcc23b) y verificado en dispositivo, pendiente de release 1.0.4/publicacion
+ESTADO: Release 1.0.4 (8) - corrige bug Stop stream del retest F-Droid; metadata del fork y re-test en curso
 FECHA: 27 de diciembre, 2026
 
 LOGROS (DONE):
+- Release 1.0.4 (8): bump en app/build.gradle (versionCode 8, versionName 1.0.4), MainActivity.APP_VERSION 1.0.4, changelog Fastlane 8.txt, CHANGELOG.md 1.0.4 y README 1.0.4. Incluye el fix ddcc23b (ensureForeground en startServer) y los cambios de build/capturas posteriores a 1.0.3. Sin JDK blobs: metadata/prebuild sin instalar/descargar JDK, JDK 21 del buildserver con jvmTarget 17 y gradle/gradlew-fdroid.
 - Bug nuevo del retest (Tao Zeng / zengtao227, nota 4581331948) corregido en codigo: RtspServerService.startServer() llama a ensureForeground() (startForegroundService/startService + startForeground con notificacion "CasThor RTSP - Streaming") tras arrancar el stream, para re-promover el servicio tras "Stop stream" en notificacion + START y sobrevivir a Home. Commit ddcc23b (local, sin push).
 - Verificado en Moto G85 5G (Android 16, device ZN3223PZC8, 1080x2400): reproducido el camino del tester (STOP STREAM via notificacion con app en pantalla -> servicio bound-only sin foreground/startRequested=false; START STREAM -> notificacion reaparece, isForeground=true startRequested=true; Home -> servicio foreground y ffprobe H.264 1080x1920 + AAC OK tras >=2,5 min). assembleDebug+lintDebug OK; assembleRelease estilo F-Droid (-Duser.home aislado) OK -> app-release-unsigned.apk 4.536.274 bytes.
 - Pendiente de publicacion: bump 1.0.4 (8) en app/build.gradle/MainActivity/Fastlane 8.txt, tag v1.0.4 + GitHub release, push main, actualizar metadata/com.casthor.yml en fork com.casthor + mirror y pipeline, y responder al MR.

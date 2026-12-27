@@ -3,10 +3,12 @@
 Todos los cambios relevantes del proyecto. El formato sigue Keep a Changelog
 y las versiones usan [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.0.4] - 2026-12-27
 
-Cambios de build y capturas posteriores a `1.0.3` para atender la revisión de F-Droid
-(`docs/002-cierre-sesion-2026-12-25.md` y `docs/003-cierre-sesion-2026-12-25.md`); no cambia la versión de la app.
+Release `v1.0.4` (`versionCode 8`): corrige el bug «Stop stream» reportado en el
+retest de F-Droid e incluye los cambios de build y capturas posteriores a `1.0.3`
+(`docs/002-cierre-sesion-2026-12-25.md`, `docs/003-cierre-sesion-2026-12-25.md` y
+`docs/005-cierre-sesion-2026-12-27.md`).
 
 ### Añadido
 - Tres capturas reales del Moto G85 5G editadas para privacidad en `fastlane/metadata/android/en-US/images/phoneScreenshots/`: `01-stream-rtsp-hud.png`, `02-fullscreen-landscape.png` y `03-auth-validation.png` (preview de cámara desenfocada, IP local sustituida por `192.168.1.50` y usuario `admin` cambiado a `user`); commit `57ac7e5`.
@@ -14,7 +16,7 @@ Cambios de build y capturas posteriores a `1.0.3` para atender la revisión de F
 - Registro en `docs/F-DROID.md` de los mensajes de GitLab al 2026-12-27: retest automático de 1.0.3 (6 hallazgos resueltos, bug nuevo «Stop stream» + Home 3/3), aviso de `linsui`, etiquetas actuales (`New App`, `review-requested`) y estado de pipelines/RFP; acta `docs/004-cierre-sesion-2026-12-27.md`.
 
 ### Corregido
-- Foreground service tras «Stop stream» en la notificación: `RtspServerService.startServer()` vuelve a promover el servicio a foreground (`ensureForeground()`) para que la notificación reaparezca y el stream sobreviva a Home aunque el servicio se hubiera detenido con `stopSelf()` mientras la Activity seguía enlazada. Verificado en Moto G85 5G (Android 16); commit `ddcc23b` (local, pendiente de release 1.0.4/publicación).
+- Foreground service tras «Stop stream» en la notificación: `RtspServerService.startServer()` vuelve a promover el servicio a foreground (`ensureForeground()`) para que la notificación reaparezca y el stream sobreviva a Home aunque el servicio se hubiera detenido con `stopSelf()` mientras la Activity seguía enlazada. Verificado en Moto G85 5G (Android 16); commit `ddcc23b`, incluido en `1.0.4`.
 
 ### Cambiado
 - Parches de F-Droid aplicados directamente en el repositorio: `mavenLocal()` en `build.gradle`, firma release condicional en `app/build.gradle` (sin keystore genera `app-release-unsigned.apk`) y parches de `RootEncoder`/`RTSP-Server` versionados en `fdroid/patches/`.
@@ -63,6 +65,7 @@ Release inicial `v1.0.0` (`versionCode 4`), commit `2efc2b7`.
 ### Añadido
 - App de cámara RTSP con H.264/H.265, audio AAC 44.1 kHz/128 kbps, HUD con URL, GOP de 1 s, configuración de resolución/FPS/puerto y metadata Fastlane/F-Droid inicial.
 
+[1.0.4]: https://github.com/washaka81/CasThor-RTSP/releases/tag/v1.0.4
 [1.0.3]: https://github.com/washaka81/CasThor-RTSP/releases/tag/v1.0.3
 [1.0.2]: https://github.com/washaka81/CasThor-RTSP/releases/tag/v1.0.2
 [1.0.1]: https://github.com/washaka81/CasThor-RTSP/releases/tag/v1.0.1

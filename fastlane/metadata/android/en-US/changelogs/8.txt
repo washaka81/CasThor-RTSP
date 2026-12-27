@@ -1,0 +1,1 @@
+CasThor RTSP 1.0.4: fixes the foreground notification and background streaming after "Stop stream" in the notification; starting a new stream brings the notification back and keeps the stream alive when leaving the app.
